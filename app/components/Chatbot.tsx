@@ -90,7 +90,7 @@ export default function Chatbot() {
 
     if (bpReady && window.botpressWebChat) {
       // Send message into Botpress engine
-      window.botpressWebChat.sendPayload({ type: 'text', text })
+      window.botpressWebChat.sendPayload?.({ type: 'text', text })
     } else {
       // Botpress not ready yet — show fallback
       setTimeout(() => {
