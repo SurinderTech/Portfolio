@@ -1,42 +1,65 @@
 'use client'
 import { motion } from 'framer-motion'
 
-const projects = [
+interface Project {
+  title: string
+  emoji: string
+  description: string
+  tags: string[]
+  gradient: string
+  accentColor: string
+  live: string
+  domain: string
+  github?: string
+}
+
+const projects: Project[] = [
   {
-    title: 'AutoFlow CRM',
-    emoji: '🔄',
-    description: 'A full-stack CRM automation system with n8n workflows, email sequences, lead scoring, and AI-powered follow-ups. Reduced manual work by 80% for a real estate client.',
-    tags: ['n8n', 'FastAPI', 'Next.js', 'PostgreSQL', 'AI'],
+    title: 'GrowthOS',
+    emoji: '⚡',
+    description:
+      "The world's first AI-driven personal execution operating system — combining LangGraph multi-agent orchestration, personalized recommendations, scheduling, and real-time productivity workflows into one intelligent environment.",
+    tags: ['Next.js', 'FastAPI', 'LangGraph', 'PostgreSQL', 'OpenRouter AI'],
     gradient: 'from-red-900/40 to-orange-900/20',
     accentColor: '#e63946',
-    live: '#',
+    live: 'https://www.growthosai.tech',
+    domain: 'growthosai.tech',
+    github: 'https://github.com/SurinderTech/GrowthOS',
   },
   {
-    title: 'SmartBot WhatsApp',
+    title: 'Autonomous Job Agent',
     emoji: '🤖',
-    description: 'AI-powered WhatsApp chatbot handling 500+ customer queries/day. Integrated GPT-4, appointment booking, payment links, and product catalog browsing.',
-    tags: ['WhatsApp API', 'GPT-4', 'Python', 'Twilio', 'FastAPI'],
+    description:
+      'AI-powered personal job discovery and matching system featuring 3-layer deduplication, 6-criterion LLM scoring, and instant WhatsApp & Email job alerts.',
+    tags: ['Next.js 15', 'FastAPI', 'PostgreSQL', 'Celery', 'Redis'],
     gradient: 'from-purple-900/40 to-pink-900/20',
     accentColor: '#b5179e',
-    live: '#',
+    live: 'https://autonomous-job-agent-omega.vercel.app',
+    domain: 'autonomous-job-agent-omega.vercel.app',
+    github: 'https://github.com/SurinderTech/Autonomous_Job_Agent',
   },
   {
-    title: 'SaaS Landing Kit',
-    emoji: '🌐',
-    description: 'Premium Next.js SaaS landing page template with animated hero, pricing tables, testimonials, and 94+ Lighthouse score. Used by 12+ startups.',
-    tags: ['Next.js', 'Framer Motion', 'Tailwind', 'TypeScript'],
-    gradient: 'from-blue-900/40 to-cyan-900/20',
-    accentColor: '#0ea5e9',
-    live: '#',
-  },
-  {
-    title: 'AI Voice Agent',
-    emoji: '🎙️',
-    description: 'Autonomous voice AI agent for inbound customer calls. Understands Hindi + English, handles FAQs, and escalates complex issues to human agents.',
-    tags: ['ElevenLabs', 'Whisper', 'LangChain', 'FastAPI'],
+    title: 'Travel with Mukesh',
+    emoji: '🏔️',
+    description:
+      'Full-stack Himalayan travel and taxi booking platform for Pathankot, Dalhousie, Dharamshala, Manali, and Kashmir — featuring curated tour packages, direct fleet booking, and FastAPI + Supabase backend.',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'FastAPI', 'Supabase'],
     gradient: 'from-green-900/40 to-teal-900/20',
     accentColor: '#10b981',
-    live: '#',
+    live: 'https://travelwithmukesh.vercel.app',
+    domain: 'travelwithmukesh.vercel.app',
+  },
+  {
+    title: 'InterviewAI',
+    emoji: '🎙️',
+    description:
+      'Real-time AI interview preparation platform powered by live WebRTC video avatars (Tavus) that speak, listen, and adapt with instant feedback, analytics, and personalized career guidance.',
+    tags: ['Next.js', 'TypeScript', 'Tavus AI', 'WebRTC', 'Three.js'],
+    gradient: 'from-blue-900/40 to-cyan-900/20',
+    accentColor: '#0ea5e9',
+    live: 'https://interview-ai-n.vercel.app',
+    domain: 'interview-ai-n.vercel.app',
+    github: 'https://github.com/SurinderTech/interview-ai',
   },
 ]
 
@@ -74,13 +97,25 @@ export default function Projects({ onOrder }: { onOrder: (service?: string) => v
                     <span key={tag} className="pill text-xs">{tag}</span>
                   ))}
                 </div>
-                <div className="flex gap-4">
+                <div className="flex flex-wrap gap-4">
                   <a
                     href={p.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-2 px-5 py-2.5 bg-surface border border-border rounded-full text-sm font-medium hover:border-accent hover:text-accent transition-all"
                   >
                     🔗 Live Preview
                   </a>
+                  {p.github && (
+                    <a
+                      href={p.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-5 py-2.5 bg-surface border border-border rounded-full text-sm font-medium hover:border-accent hover:text-accent transition-all"
+                    >
+                      💻 GitHub
+                    </a>
+                  )}
                   <button
                     onClick={() => onOrder('Custom Project')}
                     className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent text-white rounded-full text-sm font-medium hover:bg-accent/90 transition-all"
@@ -104,7 +139,9 @@ export default function Projects({ onOrder }: { onOrder: (service?: string) => v
                       <div className="w-3 h-3 rounded-full bg-red-500/60"/>
                       <div className="w-3 h-3 rounded-full bg-yellow-500/60"/>
                       <div className="w-3 h-3 rounded-full bg-green-500/60"/>
-                      <div className="flex-1 ml-2 h-5 bg-surface/60 rounded-md"/>
+                      <div className="flex-1 ml-2 h-5 bg-surface/60 rounded-md flex items-center px-2.5 text-[11px] text-muted truncate">
+                        {p.domain}
+                      </div>
                     </div>
                     {/* Fake content */}
                     <div className="grid grid-cols-3 gap-2 mb-3">
@@ -129,8 +166,13 @@ export default function Projects({ onOrder }: { onOrder: (service?: string) => v
         </div>
 
         <div className="text-center mt-12">
-          <a href="#contact" className="inline-flex items-center gap-2 text-muted hover:text-text transition-colors text-sm">
-            See more projects →
+          <a
+            href="https://github.com/SurinderTech?tab=repositories"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-muted hover:text-text transition-colors text-sm"
+          >
+            See more projects on GitHub →
           </a>
         </div>
       </div>
