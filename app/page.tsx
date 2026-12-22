@@ -6,7 +6,6 @@ import Navbar from './components/Navbar'
 import Hero from './components/sections/Hero'
 import Marquee from './components/sections/Marquee'
 import About from './components/sections/About'
-import Services from './components/sections/Services'
 import Projects from './components/sections/Projects'
 import MyWorld from './components/sections/MyWorld'
 import Timeline from './components/sections/Timeline'
@@ -35,7 +34,6 @@ export default function Home() {
       <Hero onOrder={() => openOrder()} />
       <Marquee />
       <About />
-      <Services onOrder={openOrder} />
       <Projects onOrder={openOrder} />
       <MyWorld />
       <Timeline />

@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 
@@ -314,10 +315,10 @@ export default function Hero({ onOrder }: { onOrder: () => void }) {
               style={{ padding: '13px 30px', background: '#e63946', color: '#fff', fontWeight: 700, borderRadius: 999, fontSize: 14, border: 'none', cursor: 'pointer', boxShadow: '0 0 22px rgba(230,57,70,0.38)' }}>
               Order Services →
             </motion.button>
-            <motion.a href="#pricing" whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.97 }}
-              style={{ padding: '13px 30px', border: '1px solid rgba(255,255,255,0.14)', color: 'rgba(255,255,255,0.78)', fontWeight: 600, borderRadius: 999, fontSize: 14, textDecoration: 'none' }}>
-              View Pricing
-            </motion.a>
+            <Link href="/services"
+              style={{ display: 'inline-flex', alignItems: 'center', padding: '13px 30px', border: '1px solid rgba(255,255,255,0.14)', color: 'rgba(255,255,255,0.78)', fontWeight: 600, borderRadius: 999, fontSize: 14, textDecoration: 'none' }}>
+              View Services &amp; Pricing
+            </Link>
           </motion.div>
 
           {/* Socials */}

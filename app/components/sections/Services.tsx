@@ -69,9 +69,13 @@ export default function Services({ onOrder }: { onOrder: (service?: string) => v
               Services That{' '}
               <span className="italic gradient-text">Convert</span>
             </h2>
-            <a href="#pricing" className="hidden md:flex items-center gap-2 text-sm text-muted hover:text-text transition-colors">
-              See Pricing →
-            </a>
+            <button
+              type="button"
+              onClick={() => onOrder('Custom Project')}
+              className="hidden md:flex items-center gap-2 text-sm text-muted hover:text-text transition-colors"
+            >
+              Get Custom Quote →
+            </button>
           </div>
         </div>
 
