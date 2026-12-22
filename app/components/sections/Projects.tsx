@@ -1,4 +1,5 @@
 'use client'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 
 interface Project {
@@ -63,6 +64,160 @@ const projects: Project[] = [
   },
 ]
 
+const DESKTOP_W = 1280
+const DESKTOP_H = 800
+
+function LiveProjectFrame({ project }: { project: Project }) {
+  const viewportRef = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(0.45)
+  const [loaded, setLoaded] = useState(false)
+  const [interactive, setInteractive] = useState(false)
+  const [reloadKey, setReloadKey] = useState(0)
+
+  useEffect(() => {
+    const el = viewportRef.current
+    if (!el) return
+
+    const updateScale = () => {
+      const width = el.clientWidth
+      if (width > 0) {
+        setScale(width / DESKTOP_W)
+      }
+    }
+
+    updateScale()
+    const observer = new ResizeObserver(updateScale)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  const handleReload = () => {
+    setLoaded(false)
+    setReloadKey(k => k + 1)
+  }
+
+  return (
+    <div
+      className={`relative rounded-2xl overflow-hidden border transition-all duration-300 bg-surface shadow-2xl ${
+        interactive
+          ? 'border-accent/70 ring-1 ring-accent/30'
+          : 'border-border hover:border-accent/40'
+      }`}
+    >
+      {/* Browser chrome bar */}
+      <div className="flex items-center justify-between gap-2 px-3.5 py-2.5 bg-bg/95 border-b border-border">
+        <div className="flex items-center gap-1.5 shrink-0">
+          <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+          <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
+          <div className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
+        </div>
+
+        <a
+          href={project.live}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 min-w-0 mx-1.5 px-2.5 py-1 bg-surface border border-border/80 rounded-md flex items-center gap-2 text-[11px] text-muted hover:text-text transition-colors"
+          title={`Open ${project.live}`}
+        >
+          <span
+            className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+              loaded ? 'bg-green-400 animate-pulse' : 'bg-yellow-400 animate-pulse'
+            }`}
+          />
+          <span className="truncate font-mono">{project.domain}</span>
+        </a>
+
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setInteractive(v => !v)}
+            className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition-colors ${
+              interactive
+                ? 'bg-accent text-white'
+                : 'bg-surface border border-border text-muted hover:text-text hover:border-accent/50'
+            }`}
+            title={interactive ? 'Lock scroll inside preview' : 'Interact with live site'}
+          >
+            {interactive ? 'Interactive' : 'Preview'}
+          </button>
+          <button
+            type="button"
+            onClick={handleReload}
+            className="w-6 h-6 rounded-md bg-surface border border-border text-muted hover:text-text hover:border-accent/50 flex items-center justify-center text-xs transition-colors"
+            title="Reload live preview"
+            aria-label={`Reload ${project.title} preview`}
+          >
+            ↻
+          </button>
+          <a
+            href={project.live}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-6 h-6 rounded-md bg-surface border border-border text-muted hover:text-text hover:border-accent/50 flex items-center justify-center text-xs transition-colors"
+            title="Open in new tab"
+            aria-label={`Open ${project.title} in new tab`}
+          >
+            ↗
+          </a>
+        </div>
+      </div>
+
+      {/* Live 16:10 desktop-scaled iframe viewport */}
+      <div
+        ref={viewportRef}
+        className={`relative w-full aspect-[16/10] overflow-hidden bg-gradient-to-br ${project.gradient}`}
+      >
+        {!loaded && (
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-bg/80 backdrop-blur-sm">
+            <span className="text-4xl animate-pulse">{project.emoji}</span>
+            <p className="text-xs text-muted font-mono">Loading {project.domain}...</p>
+            <a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[11px] text-accent hover:underline"
+            >
+              Open live site ↗
+            </a>
+          </div>
+        )}
+
+        <iframe
+          key={reloadKey}
+          src={project.live}
+          title={`${project.title} live preview`}
+          loading="lazy"
+          allow="fullscreen"
+          onLoad={() => setLoaded(true)}
+          className={`border-0 bg-white transition-opacity duration-500 ${
+            loaded ? 'opacity-100' : 'opacity-0'
+          } ${interactive ? 'pointer-events-auto' : 'pointer-events-none'}`}
+          style={{
+            width: DESKTOP_W,
+            height: DESKTOP_H,
+            transform: `scale(${scale})`,
+            transformOrigin: 'top left',
+          }}
+        />
+
+        {/* Click-to-interact overlay when in Preview mode so page scroll isn't hijacked */}
+        {!interactive && loaded && (
+          <button
+            type="button"
+            onClick={() => setInteractive(true)}
+            aria-label={`Click to interact with ${project.title}`}
+            className="group/overlay absolute inset-0 z-20 flex items-end justify-end p-3 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 hover:opacity-100 transition-opacity duration-200 cursor-pointer"
+          >
+            <span className="px-3 py-1.5 rounded-full bg-bg/90 border border-border text-xs font-medium text-text shadow-lg">
+              Click to interact with live UI
+            </span>
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
+
 export default function Projects({ onOrder }: { onOrder: (service?: string) => void }) {
   return (
     <section id="projects" className="py-24 border-t border-border/30">
@@ -125,41 +280,9 @@ export default function Projects({ onOrder }: { onOrder: (service?: string) => v
                 </div>
               </div>
 
-              {/* Visual card side */}
+              {/* Live interactive browser showcase */}
               <div className={i % 2 === 1 ? 'lg:order-1' : ''}>
-                <motion.div
-                  whileHover={{ scale: 1.02, rotateY: 3 }}
-                  transition={{ duration: 0.3 }}
-                  className={`relative rounded-2xl overflow-hidden border border-border bg-gradient-to-br ${p.gradient} h-64 flex items-center justify-center`}
-                >
-                  {/* Mock UI inside */}
-                  <div className="absolute inset-0 p-6">
-                    {/* Fake browser bar */}
-                    <div className="flex items-center gap-2 mb-4">
-                      <div className="w-3 h-3 rounded-full bg-red-500/60"/>
-                      <div className="w-3 h-3 rounded-full bg-yellow-500/60"/>
-                      <div className="w-3 h-3 rounded-full bg-green-500/60"/>
-                      <div className="flex-1 ml-2 h-5 bg-surface/60 rounded-md flex items-center px-2.5 text-[11px] text-muted truncate">
-                        {p.domain}
-                      </div>
-                    </div>
-                    {/* Fake content */}
-                    <div className="grid grid-cols-3 gap-2 mb-3">
-                      {[1,2,3].map(n => (
-                        <div key={n} className="h-16 bg-surface/40 rounded-lg border border-white/5"/>
-                      ))}
-                    </div>
-                    <div className="space-y-2">
-                      <div className="h-3 bg-surface/40 rounded w-3/4"/>
-                      <div className="h-3 bg-surface/40 rounded w-1/2"/>
-                      <div className="h-3 bg-surface/40 rounded w-2/3"/>
-                    </div>
-                  </div>
-
-                  <span className="text-8xl opacity-20 group-hover:opacity-30 transition-opacity z-10">
-                    {p.emoji}
-                  </span>
-                </motion.div>
+                <LiveProjectFrame project={p} />
               </div>
             </motion.div>
           ))}
