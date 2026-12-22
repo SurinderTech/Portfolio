@@ -1,21 +1,11 @@
 'use client'
 import { useEffect, useRef } from 'react'
+import Link from 'next/link'
 import * as THREE from 'three'
 import { motion } from 'framer-motion'
+import { galleryPhotos } from '@/app/data/world'
 
-// ✅ Add as many photos as you want — all cycle through the 4 physical frames
-const photos = [
-  { src: '/photo1.jpg', alt: 'Photo 1' },
-  { src: '/photo2.jpg', alt: 'Photo 2' },
-  { src: '/photo3.jpg', alt: 'Photo 3' },
-  { src: '/photo4.jpg', alt: 'Photo 4' },
-  { src: '/photo5.jpg', alt: 'Photo 5' },
-  { src: '/photo6.jpg', alt: 'Photo 6' },
-  { src: '/photo7.jpg', alt: 'Photo 7' },
-  { src: '/photo8.jpg', alt: 'Photo 8' },
-  { src: '/photo9.jpg', alt: 'Photo 9' },
-  { src: '/photo10.jpg', alt: 'Photo 10' },
-]
+const photos = galleryPhotos.map(p => ({ src: p.src, alt: p.title }))
 
 const FRAME_COUNT = 4
 const STEP_MS = 2500
@@ -28,15 +18,17 @@ const RADIUS = 3.4
 const COL_H = 8.2
 const ARM_Y = 4.6
 
-// ── HIGH QUALITY texture canvas size (matches doc2 exactly) ──────────────────
+// High-resolution texture canvas with crisp smoothing
 const TEX_W = 2048
 const TEX_H = Math.round(TEX_W * (FH - BW * 2) / (FW - BW * 2))
 
 /**
  * Cover-crop draw — identical to CSS object-fit: cover
- * Ensures image always fills the entire frame with no letterboxing
+ * Uses high-quality bicubic smoothing so photos stay crisp in 3D frames
  */
 function drawCoverCrop(ctx: CanvasRenderingContext2D, img: HTMLImageElement, dw: number, dh: number) {
+  ctx.imageSmoothingEnabled = true
+  ctx.imageSmoothingQuality = 'high'
   const srcAR = img.naturalWidth / img.naturalHeight
   const dstAR = dw / dh
   let sx = 0, sy = 0, sw = img.naturalWidth, sh = img.naturalHeight
@@ -65,9 +57,9 @@ function ChromeFrameStand() {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
-    // ★ ACSE filmic tone mapping — same as doc2, massive image quality boost
+    // Balanced exposure for chrome without washing out photo colors
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.9
+    renderer.toneMappingExposure = 1.15
     container.appendChild(renderer.domElement)
 
     // ── SCENE / CAMERA ────────────────────────────────────────────────────────
@@ -210,24 +202,19 @@ function ChromeFrameStand() {
     // Pre-load ALL textures upfront (no lazy loading)
     const allTextures = photos.map((_, idx) => makePhotoTexture(idx))
 
-    // ★ MeshStandardMaterial for photo panes — responds to lighting properly
-    //   roughness: 0 = mirror-like, 0.10 = slight diffuse = "photo paper" look
+    // True-color unwashed photo panes (chrome stand keeps studio reflections)
     const paneMats = Array.from({ length: FRAME_COUNT }, (_, s) =>
-      new THREE.MeshStandardMaterial({
+      new THREE.MeshBasicMaterial({
         map: allTextures[s % allTextures.length],
-        metalness: 0,
-        roughness: 0.10,          // ★ photo-paper finish (was MeshBasicMaterial in doc3)
         side: THREE.FrontSide,
-        envMapIntensity: 0.3,     // ★ subtle environment reflection on photo surface
+        toneMapped: false,
       })
     )
     const backPaneMats = Array.from({ length: FRAME_COUNT }, (_, s) =>
-      new THREE.MeshStandardMaterial({
+      new THREE.MeshBasicMaterial({
         map: allTextures[(s + FRAME_COUNT) % allTextures.length],
-        metalness: 0,
-        roughness: 0.10,
         side: THREE.FrontSide,
-        envMapIntensity: 0.3,
+        toneMapped: false,
       })
     )
 
@@ -385,7 +372,7 @@ function ChromeFrameStand() {
 
 export default function Gallery({ onOrder }: { onOrder: (service?: string) => void }) {
   return (
-    <section id="about" className="py-24 border-t border-border/30 overflow-hidden">
+    <section id="gallery" className="py-24 border-t border-border/30 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
 
@@ -396,7 +383,7 @@ export default function Gallery({ onOrder }: { onOrder: (service?: string) => vo
             viewport={{ once: true }}
             transition={{ duration: 0.7, ease: 'easeOut' }}
           >
-            <p className="section-label mb-4">A QUICK GLANCE</p>
+            <p className="section-label mb-4">HD PHOTO GALLERY</p>
 
             <h2 className="font-display text-5xl lg:text-6xl font-black leading-[1.05] mb-6">
               Turning{' '}
@@ -407,7 +394,7 @@ export default function Gallery({ onOrder }: { onOrder: (service?: string) => vo
 
             <div className="space-y-4 text-muted leading-relaxed text-[15px]">
               <p>
-                I&apos;m <span className="text-foreground font-semibold">Surinder Kumar</span>, a builder
+                I&apos;m <span className="text-text font-semibold">Surinder Kumar</span>, a builder
                 at heart and a developer by passion — focused on turning ideas into real, scalable
                 digital products.
               </p>
@@ -419,7 +406,7 @@ export default function Gallery({ onOrder }: { onOrder: (service?: string) => vo
                 Currently exploring AI, building products, and pushing toward my own tech-driven
                 business ecosystem.
               </p>
-              <p className="text-foreground font-medium">
+              <p className="text-text font-medium">
                 My goal is simple —{' '}
                 <span className="italic gradient-text">build, scale, and create things that matter.</span>
               </p>
@@ -430,15 +417,18 @@ export default function Gallery({ onOrder }: { onOrder: (service?: string) => vo
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.4 }}
-              className="mt-8 flex items-center gap-4"
+              className="mt-8 flex flex-wrap items-center gap-4"
             >
-
-
-
+              <Link
+                href="/gallery"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-full text-sm font-semibold hover:bg-accent/90 transition-all shadow-lg"
+              >
+                📸 Open Full HD Gallery →
+              </Link>
               <motion.a
-                href="#work"
+                href="#projects"
                 whileHover={{ x: 4 }}
-                className="text-sm text-muted hover:text-foreground transition-colors"
+                className="text-sm text-muted hover:text-text transition-colors"
               >
                 See My Work →
               </motion.a>

@@ -8,6 +8,7 @@ import Marquee from './components/sections/Marquee'
 import About from './components/sections/About'
 import Services from './components/sections/Services'
 import Projects from './components/sections/Projects'
+import MyWorld from './components/sections/MyWorld'
 import Timeline from './components/sections/Timeline'
 import Skills from './components/sections/Skills'
 import Gallery from './components/sections/Gallery'
@@ -36,6 +37,7 @@ export default function Home() {
       <About />
       <Services onOrder={openOrder} />
       <Projects onOrder={openOrder} />
+      <MyWorld />
       <Timeline />
       <Skills />
       <UseCases onOrder={openOrder} />
