@@ -10,7 +10,6 @@ import Projects from './components/sections/Projects'
 import MyWorld from './components/sections/MyWorld'
 import Timeline from './components/sections/Timeline'
 import Skills from './components/sections/Skills'
-import Gallery from './components/sections/Gallery'
 import UseCases from './components/sections/UseCases'
 import Testimonials from './components/sections/Testimonials'
 import Contact from './components/sections/Contact'
@@ -35,12 +34,11 @@ export default function Home() {
       <Marquee />
       <About />
       <Projects onOrder={openOrder} />
-      <MyWorld />
-      <Timeline />
       <Skills />
+      <Timeline />
+      <MyWorld />
       <UseCases onOrder={openOrder} />
       <Testimonials />
-      <Gallery onOrder={openOrder} />
       <Contact />
       <Footer />
 

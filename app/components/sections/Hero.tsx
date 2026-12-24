@@ -326,8 +326,8 @@ export default function Hero({ onOrder }: { onOrder: () => void }) {
             style={{ display: 'flex', gap: 12, marginTop: 32 }}>
             {[
               { icon: 'W', label: 'WhatsApp', href: 'https://wa.me/919797486509' },
-              { icon: 'G', label: 'GitHub', href: '#' },
-              { icon: 'L', label: 'LinkedIn', href: '#' },
+              { icon: 'G', label: 'GitHub', href: 'https://github.com/SurinderTech' },
+              { icon: 'L', label: 'LinkedIn', href: 'https://www.linkedin.com/in/surinder-kumar-948343321' },
             ].map(s => (
               <motion.a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.15 }} title={s.label}
                 style={{ width: 38, height: 38, borderRadius: '50%', border: '1px solid rgba(255,255,255,0.12)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.48)', textDecoration: 'none' }}>

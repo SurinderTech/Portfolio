@@ -1,145 +1,337 @@
 'use client'
+import { useRef } from 'react'
 import Link from 'next/link'
-import { motion } from 'framer-motion'
+import { motion, useInView } from 'framer-motion'
 
-const worldCards = [
-  {
-    step: '01',
-    emoji: '♟️',
-    title: 'Games & Live Chess',
-    subtitle: 'Play Chess vs AI or friends',
-    description:
-      'Step into my Games Arena — click to open the playable Chess board right inside this site, plus blitz chess and puzzle links.',
-    href: '/games/chess',
-    secondaryHref: '/games',
-    secondaryLabel: 'All Games',
-    cta: 'Play Chess →',
-    gradient: 'from-red-900/30 via-surface to-surface',
-    badge: 'Playable Live',
-  },
-  {
-    step: '02',
-    emoji: '🎧',
-    title: 'Songs & Coding Loop',
-    subtitle: 'Favourite singer on repeat',
-    description:
-      'Arijit Singh, Karan Aujla & lo-fi synth focus loops I keep running during late-night builds — with a built-in coding focus player.',
-    href: '/music',
-    cta: 'Open Music Loop →',
-    gradient: 'from-purple-900/30 via-surface to-surface',
-    badge: 'On Loop',
-  },
-  {
-    step: '03',
-    emoji: '📚',
-    title: 'Books I Read',
-    subtitle: 'Systems, AI & Mindset',
-    description:
-      'Books shaping how I architect software and build products — with key takeaways, quotes, and current reading progress.',
-    href: '/books',
-    cta: 'Browse Bookshelf →',
-    gradient: 'from-blue-900/30 via-surface to-surface',
-    badge: '5 Curated Reads',
-  },
-  {
-    step: '04',
-    emoji: '✍️',
-    title: 'Blogs I Write',
-    subtitle: 'Engineering & Builder Notes',
-    description:
-      'Deep dives into multi-agent systems, 3-layer deduplication, WebRTC AI avatars, and practical lessons from shipping.',
-    href: '/blogs',
-    cta: 'Read Articles →',
-    gradient: 'from-emerald-900/30 via-surface to-surface',
-    badge: '4 Articles',
-  },
-  {
-    step: '05',
-    emoji: '📸',
-    title: 'Full HD Photo Gallery',
-    subtitle: 'Crisp native-resolution frames',
-    description:
-      'Explore every portrait, travel frame, and studio snapshot in full HD resolution with an interactive zoomable lightbox.',
-    href: '/gallery',
-    cta: 'Open HD Gallery →',
-    gradient: 'from-amber-900/25 via-surface to-surface',
-    badge: '11 HD Frames',
-  },
-  {
-    step: '06',
-    emoji: '⚡',
-    title: 'Hobbies & Coding Life',
-    subtitle: 'Beyond the code editor',
-    description:
-      'Late-night coding rituals, problem solving, side-project experiments, and what keeps my curiosity sharp every day.',
-    href: '/hobbies',
-    cta: 'Explore Hobbies →',
-    gradient: 'from-pink-900/25 via-surface to-surface',
-    badge: 'Daily World',
-  },
+const MINI_CHESS_ROWS = [
+  ['♜', '♞', '♝', '♛', '♚', '♝', '♞', '♜'],
+  ['♟', '♟', '♟', '', '♟', '♟', '♟', '♟'],
+  ['', '', '', '', '', '', '', ''],
+  ['', '', '', '♟', '', '', '', ''],
+  ['', '', '', '♙', '♙', '', '', ''],
+  ['', '', '♘', '', '', '', '', ''],
+  ['♙', '♙', '♙', '', '', '♙', '♙', '♙'],
+  ['♖', '', '♗', '♕', '♔', '♗', '♘', '♖'],
 ]
 
 export default function MyWorld() {
+  const railRef = useRef<HTMLDivElement>(null)
+  const inView = useInView(railRef, { once: true, margin: '-80px' })
+
   return (
     <section id="world" className="py-24 border-t border-border/30">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <p className="section-label mb-4">STEP INTO MY WORLD</p>
+        <div className="text-center mb-20">
+          <p className="section-label mb-4">KNOW THE BUILDER DEEPER</p>
           <h2 className="font-display text-5xl lg:text-7xl font-black leading-tight mb-4">
-            BEYOND{' '}
-            <span className="italic gradient-text">THE CODE</span>
+            Step Into{' '}
+            <span className="italic gradient-text">My World</span>
           </h2>
           <p className="text-muted max-w-2xl mx-auto text-sm md:text-base">
-            Every interest has its own dedicated space — click any card below to play chess, listen to my coding loop, browse my bookshelf, read my blogs, or view photos in full HD.
+            Whether you&apos;re a founder, recruiter, or fellow builder — scroll through the layers behind my engineering mindset, and click any stage to open its dedicated interactive space.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {worldCards.map((card, i) => (
+        <div ref={railRef} className="relative space-y-20">
+          {/* Vertical step rail */}
+          <div className="hidden lg:block absolute left-1/2 top-0 bottom-0 w-px bg-border -translate-x-px">
             <motion.div
-              key={card.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.08 }}
-              className={`service-card rounded-2xl border border-border bg-gradient-to-br ${card.gradient} p-7 flex flex-col justify-between`}
-            >
-              <div>
-                <div className="flex items-center justify-between mb-5">
-                  <span className="font-mono text-xs text-muted tracking-widest">
-                    {card.step}
-                  </span>
-                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-full border border-border bg-bg/70 text-accent">
-                    {card.badge}
+              initial={{ scaleY: 0 }}
+              animate={inView ? { scaleY: 1 } : {}}
+              transition={{ duration: 1.8, ease: 'easeInOut' }}
+              style={{ transformOrigin: 'top' }}
+              className="w-full h-full bg-gradient-to-b from-accent via-accent2 to-accent"
+            />
+          </div>
+
+          {/* STEP 01 — GAMES I LOVE TO PLAY */}
+          <motion.div
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center relative"
+          >
+            <div className="lg:pr-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-mono text-accent mb-4">
+                <span>STEP 01</span>
+                <span className="text-muted">·</span>
+                <span>STRATEGY &amp; GAMES</span>
+              </div>
+              <h3 className="font-display text-3xl sm:text-4xl font-bold mb-3">
+                Games I Love to Play
+              </h3>
+              <p className="text-muted leading-relaxed mb-5 text-sm sm:text-base">
+                Between architecture sprints, Chess is how I sharpen pattern recognition and calm decision-making under time pressure. Click into my Gaming World to challenge my built-in AI bot directly on a live board.
+              </p>
+              <div className="flex flex-wrap gap-2 mb-6">
+                {['Chess Arena (vs AI)', 'Blitz 3+2', 'Tactical FPS', 'DSA Speedruns'].map(t => (
+                  <span key={t} className="pill text-xs">{t}</span>
+                ))}
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/games"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent text-white text-sm font-semibold hover:bg-accent/90 transition-all shadow-lg"
+                >
+                  🎮 Enter Gaming World →
+                </Link>
+                <Link
+                  href="/games/chess"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-surface border border-border text-sm font-medium hover:border-accent hover:text-accent transition-all"
+                >
+                  ♟️ Play Chess Now
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:pl-8">
+              <Link
+                href="/games/chess"
+                className="group block rounded-2xl border border-border bg-surface p-5 hover:border-accent/60 transition-all shadow-2xl"
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <span className="text-xs font-mono text-muted">LIVE CHESS ARENA · CLICK TO PLAY</span>
+                  <span className="text-xs font-mono text-accent group-hover:translate-x-1 transition-transform">
+                    Launch Board →
                   </span>
                 </div>
+                <div className="grid grid-cols-8 aspect-[16/10] rounded-xl overflow-hidden border border-border/80">
+                  {MINI_CHESS_ROWS.map((row, r) =>
+                    row.map((cell, c) => (
+                      <div
+                        key={`${r}-${c}`}
+                        className={`flex items-center justify-center text-base sm:text-lg ${
+                          (r + c) % 2 === 0 ? 'bg-[#26262e]' : 'bg-[#141418]'
+                        } ${r <= 1 ? 'text-accent' : 'text-white'}`}
+                      >
+                        {cell}
+                      </div>
+                    ))
+                  )}
+                </div>
+              </Link>
+            </div>
+          </motion.div>
 
-                <div className="text-4xl mb-4">{card.emoji}</div>
-                <h3 className="font-display text-2xl font-bold mb-1">{card.title}</h3>
-                <p className="text-xs font-mono text-muted mb-3">{card.subtitle}</p>
-                <p className="text-sm text-muted leading-relaxed mb-6">
-                  {card.description}
-                </p>
+          {/* STEP 02 — SONGS & SINGER ON LOOP */}
+          <motion.div
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center relative"
+          >
+            <div className="lg:order-2 lg:pl-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-mono text-accent2 mb-4">
+                <span>STEP 02</span>
+                <span className="text-muted">·</span>
+                <span>CODING SOUNDTRACK</span>
               </div>
+              <h3 className="font-display text-3xl sm:text-4xl font-bold mb-3">
+                Favourite Singers on Loop
+              </h3>
+              <p className="text-muted leading-relaxed mb-5 text-sm sm:text-base">
+                Late-night shipping runs on rhythm. From Arijit Singh lo-fi mixes to Karan Aujla &amp; AP Dhillon, explore the exact playlists and focus loop I play while coding complex AI workflows.
+              </p>
+              <div className="flex flex-wrap gap-2 mb-6">
+                {['Arijit Singh Lo-Fi', 'Karan Aujla', 'AP Dhillon', 'Ambient Focus Synth'].map(t => (
+                  <span key={t} className="pill text-xs">{t}</span>
+                ))}
+              </div>
+              <Link
+                href="/music"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-surface border border-border text-sm font-semibold hover:border-accent hover:text-accent transition-all"
+              >
+                🎧 Open Music &amp; Focus Loop →
+              </Link>
+            </div>
 
-              <div className="flex items-center justify-between gap-3 pt-4 border-t border-border/60">
+            <div className="lg:order-1 lg:pr-8">
+              <Link
+                href="/music"
+                className="group block rounded-2xl border border-border bg-gradient-to-br from-purple-900/20 via-surface to-surface p-6 hover:border-accent2/60 transition-all shadow-2xl"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <span className="inline-flex items-center gap-2 text-xs font-mono text-accent">
+                    <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
+                    NOW LOOPING · CODE MODE
+                  </span>
+                  <span className="text-xs font-mono text-muted group-hover:text-text transition-colors">
+                    Open Player →
+                  </span>
+                </div>
+                <p className="font-display text-2xl font-bold mb-1">Arijit Singh &amp; Karan Aujla</p>
+                <p className="text-xs text-muted mb-5">Midnight Lo-Fi · 78–96 BPM · 11 PM – 3 AM Sessions</p>
+                <div className="h-16 rounded-xl bg-bg/90 border border-border/70 px-4 flex items-end justify-between gap-1.5 pb-3">
+                  {[35, 70, 50, 90, 60, 85, 45, 95, 65, 80, 40, 75, 55, 88].map((pct, idx) => (
+                    <span
+                      key={idx}
+                      className="flex-1 rounded-full bg-gradient-to-t from-accent to-accent2 opacity-80 group-hover:opacity-100 transition-opacity"
+                      style={{ height: `${pct}%` }}
+                    />
+                  ))}
+                </div>
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* STEP 03 — BOOKS I READ */}
+          <motion.div
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center relative"
+          >
+            <div className="lg:pr-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-mono text-blue-400 mb-4">
+                <span>STEP 03</span>
+                <span className="text-muted">·</span>
+                <span>MENTAL MODELS &amp; BOOKS</span>
+              </div>
+              <h3 className="font-display text-3xl sm:text-4xl font-bold mb-3">
+                Books Shaping My Craft
+              </h3>
+              <p className="text-muted leading-relaxed mb-5 text-sm sm:text-base">
+                Great software comes from strong mental models. Browse my curated bookshelf across distributed systems, AI engineering, execution habits, and startup thinking — complete with quotes and real takeaways.
+              </p>
+              <Link
+                href="/books"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-surface border border-border text-sm font-semibold hover:border-accent hover:text-accent transition-all"
+              >
+                📚 Explore Bookshelf →
+              </Link>
+            </div>
+
+            <div className="lg:pl-8">
+              <Link
+                href="/books"
+                className="group block rounded-2xl border border-border bg-surface p-6 hover:border-blue-400/50 transition-all shadow-2xl space-y-3"
+              >
+                {[
+                  { title: 'Designing Data-Intensive Applications', author: 'Martin Kleppmann', pct: 68, tag: 'Reading' },
+                  { title: 'Atomic Habits', author: 'James Clear', pct: 100, tag: 'Completed' },
+                  { title: 'Zero to One', author: 'Peter Thiel', pct: 100, tag: 'Completed' },
+                ].map(b => (
+                  <div key={b.title} className="p-3 rounded-xl bg-bg border border-border/60">
+                    <div className="flex items-center justify-between text-xs mb-1">
+                      <span className="font-semibold text-text truncate">{b.title}</span>
+                      <span className="font-mono text-muted shrink-0 ml-2">{b.tag}</span>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-surface overflow-hidden">
+                      <div className="h-full bg-gradient-to-r from-accent to-accent2 rounded-full" style={{ width: `${b.pct}%` }} />
+                    </div>
+                  </div>
+                ))}
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* STEP 04 — ENGINEERING BLOGS */}
+          <motion.div
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center relative"
+          >
+            <div className="lg:order-2 lg:pl-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-mono text-emerald-400 mb-4">
+                <span>STEP 04</span>
+                <span className="text-muted">·</span>
+                <span>TECHNICAL WRITING</span>
+              </div>
+              <h3 className="font-display text-3xl sm:text-4xl font-bold mb-3">
+                Blogs &amp; Architecture Notes
+              </h3>
+              <p className="text-muted leading-relaxed mb-5 text-sm sm:text-base">
+                I document how I actually build production systems — from multi-agent LangGraph orchestration in GrowthOS to 3-layer deduplication pipelines and WebRTC AI interview avatars.
+              </p>
+              <Link
+                href="/blogs"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-surface border border-border text-sm font-semibold hover:border-accent hover:text-accent transition-all"
+              >
+                ✍️ Read Engineering Blogs →
+              </Link>
+            </div>
+
+            <div className="lg:order-1 lg:pr-8">
+              <Link
+                href="/blogs"
+                className="group block rounded-2xl border border-border bg-surface p-6 hover:border-emerald-400/50 transition-all shadow-2xl font-mono"
+              >
+                <div className="flex items-center gap-2 mb-4 text-[11px] text-muted">
+                  <span className="w-2.5 h-2.5 rounded-full bg-red-500/70" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-yellow-500/70" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
+                  <span className="ml-2">~/surinder/blogs/latest.md</span>
+                </div>
+                <div className="space-y-2.5 text-xs">
+                  <p className="text-accent">01 · How I Built GrowthOS with LangGraph</p>
+                  <p className="text-text/90">02 · 3-Layer Deduplication in Autonomous Job Agent</p>
+                  <p className="text-muted">03 · Real-Time WebRTC AI Avatars in InterviewAI</p>
+                  <p className="text-muted">04 · Chess, Lo-Fi Loops &amp; Late-Night Shipping</p>
+                </div>
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* STEP 05 — HOBBIES & PERSONAL ARCHIVE */}
+          <motion.div
+            initial={{ opacity: 0, y: 36 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center relative"
+          >
+            <div className="lg:pr-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-mono text-amber-400 mb-4">
+                <span>STEP 05</span>
+                <span className="text-muted">·</span>
+                <span>OUTSIDE THE TERMINAL</span>
+              </div>
+              <h3 className="font-display text-3xl sm:text-4xl font-bold mb-3">
+                Hobbies &amp; Personal Space
+              </h3>
+              <p className="text-muted leading-relaxed mb-5 text-sm sm:text-base">
+                Want to see the full picture behind the code? Explore all my daily hobbies, coding rituals, and — if you&apos;d like to step even closer — open my dedicated HD Photo Gallery &amp; 3D Frame Showcase.
+              </p>
+              <div className="flex flex-wrap gap-3">
                 <Link
-                  href={card.href}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-text hover:text-accent transition-colors"
+                  href="/hobbies"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-surface border border-border text-sm font-semibold hover:border-accent hover:text-accent transition-all"
                 >
-                  {card.cta}
+                  ⚡ Explore Hobbies →
                 </Link>
-                {card.secondaryHref && (
-                  <Link
-                    href={card.secondaryHref}
-                    className="text-xs font-mono text-muted hover:text-text transition-colors"
-                  >
-                    {card.secondaryLabel} →
-                  </Link>
-                )}
+                <Link
+                  href="/gallery"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-bg border border-border text-sm text-muted hover:text-text hover:border-accent/50 transition-all"
+                >
+                  📸 Open Personal Gallery →
+                </Link>
               </div>
-            </motion.div>
-          ))}
+            </div>
+
+            <div className="lg:pl-8">
+              <Link
+                href="/hobbies"
+                className="group block rounded-2xl border border-border bg-surface p-6 hover:border-amber-400/50 transition-all shadow-2xl font-mono text-xs"
+              >
+                <div className="text-muted mb-3">$ cat ~/.surinder/world.json</div>
+                <pre className="text-text/90 leading-relaxed overflow-x-auto">
+{`{
+  "builder": "Surinder Kumar",
+  "mode": "AI Agents + Full-Stack",
+  "games": ["Chess", "Blitz 3+2"],
+  "musicLoop": "Arijit Singh & Karan Aujla",
+  "reading": "DDIA · Atomic Habits",
+  "gallery": "/gallery (HD + 3D View)"
+}`}
+                </pre>
+              </Link>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

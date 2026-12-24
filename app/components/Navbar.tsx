@@ -8,12 +8,11 @@ const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Services', href: '/services' },
   { label: 'Projects', href: '/#projects' },
-  { label: 'My World', href: '/#world' },
-  { label: 'Chess', href: '/games/chess' },
+  { label: 'Games', href: '/games' },
   { label: 'Music', href: '/music' },
   { label: 'Books', href: '/books' },
   { label: 'Blogs', href: '/blogs' },
-  { label: 'Gallery', href: '/gallery' },
+  { label: 'Hobbies', href: '/hobbies' },
 ]
 
 export default function Navbar() {
@@ -127,15 +126,15 @@ export default function Navbar() {
                 </Link>
               ))}
               <Link
-                href="/hobbies"
+                href="/gallery"
                 onClick={() => setMobileOpen(false)}
                 className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                  isActive('/hobbies')
+                  isActive('/gallery')
                     ? 'bg-accent text-white'
                     : 'bg-bg/70 text-muted hover:text-text border border-border/50'
                 }`}
               >
-                Hobbies
+                Gallery HD
               </Link>
               <Link
                 href="/#contact"

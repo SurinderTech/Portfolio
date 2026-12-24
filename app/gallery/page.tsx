@@ -1,12 +1,19 @@
 'use client'
 import { useEffect, useState } from 'react'
+import dynamic from 'next/dynamic'
 import { AnimatePresence, motion } from 'framer-motion'
 import WorldPageShell from '@/app/components/WorldPageShell'
 import { galleryPhotos } from '@/app/data/world'
 
+const ChromeFrameStand = dynamic(
+  () => import('@/app/components/sections/Gallery').then(m => m.ChromeFrameStand),
+  { ssr: false }
+)
+
 const categories = ['All', 'Portraits', 'Moments', 'Studio'] as const
 
 export default function FullHdGalleryPage() {
+  const [viewMode, setViewMode] = useState<'hd' | '3d'>('hd')
   const [category, setCategory] = useState<(typeof categories)[number]>('All')
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [zoomed, setZoomed] = useState(false)
@@ -40,71 +47,99 @@ export default function FullHdGalleryPage() {
 
   return (
     <WorldPageShell
-      label="MY WORLD · FULL HD GALLERY"
+      label="MY WORLD · PERSONAL ARCHIVE"
       title="Photo"
       highlight="Gallery HD"
-      description="Native full-resolution photos without downscaling or heavy crops. Click any photo to open the Full-Screen HD Lightbox with zoom and keyboard navigation."
+      description="Native full-resolution photos without downscaling or heavy crops. Switch between the Full HD Masonry Grid (with zoomable lightbox) and the interactive 3D Chrome Frame Showcase."
     >
-      {/* Category filter */}
+      {/* Controls bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
         <div className="flex flex-wrap gap-2">
-          {categories.map(cat => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => {
-                setCategory(cat)
-                setActiveIndex(null)
-              }}
-              className={`px-4 py-2 rounded-full text-xs font-mono border transition-all ${
-                category === cat
-                  ? 'bg-accent text-white border-accent'
-                  : 'bg-surface text-muted border-border hover:text-text'
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+          {viewMode === 'hd' &&
+            categories.map(cat => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => {
+                  setCategory(cat)
+                  setActiveIndex(null)
+                }}
+                className={`px-4 py-2 rounded-full text-xs font-mono border transition-all ${
+                  category === cat
+                    ? 'bg-accent text-white border-accent'
+                    : 'bg-surface text-muted border-border hover:text-text'
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
         </div>
-        <span className="text-xs font-mono text-muted">
-          Showing {filtered.length} native HD frames
-        </span>
+
+        <div className="flex items-center gap-2 bg-surface border border-border rounded-full p-1">
+          <button
+            type="button"
+            onClick={() => setViewMode('hd')}
+            className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all ${
+              viewMode === 'hd'
+                ? 'bg-accent text-white'
+                : 'text-muted hover:text-text'
+            }`}
+          >
+            Full HD Grid ({filtered.length})
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode('3d')}
+            className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all ${
+              viewMode === '3d'
+                ? 'bg-accent text-white'
+                : 'text-muted hover:text-text'
+            }`}
+          >
+            3D Chrome Stand
+          </button>
+        </div>
       </div>
 
-      {/* Responsive Masonry-style HD Grid preserving natural aspect ratios */}
-      <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
-        {filtered.map((photo, idx) => (
-          <motion.div
-            key={photo.id}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: idx * 0.04 }}
-            className="break-inside-avoid group relative rounded-2xl overflow-hidden border border-border bg-surface cursor-zoom-in"
-            onClick={() => {
-              setActiveIndex(idx)
-              setZoomed(false)
-            }}
-          >
-            <img
-              src={photo.src}
-              alt={photo.title}
-              loading="eager"
-              decoding="async"
-              className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-            <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between gap-3">
-              <div>
-                <p className="text-xs font-mono text-accent">{photo.category}</p>
-                <p className="font-semibold text-sm text-white">{photo.title}</p>
-                <p className="text-xs text-white/75">{photo.caption}</p>
+      {viewMode === '3d' ? (
+        <div className="max-w-3xl mx-auto">
+          <ChromeFrameStand />
+        </div>
+      ) : (
+        <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+          {filtered.map((photo, idx) => (
+            <motion.div
+              key={photo.id}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: idx * 0.04 }}
+              className="break-inside-avoid group relative rounded-2xl overflow-hidden border border-border bg-surface cursor-zoom-in"
+              onClick={() => {
+                setActiveIndex(idx)
+                setZoomed(false)
+              }}
+            >
+              <img
+                src={photo.src}
+                alt={photo.title}
+                loading="eager"
+                decoding="async"
+                className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+              <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between gap-3">
+                <div>
+                  <p className="text-xs font-mono text-accent">{photo.category}</p>
+                  <p className="font-semibold text-sm text-white">{photo.title}</p>
+                  <p className="text-xs text-white/75">{photo.caption}</p>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur text-[11px] font-mono text-white shrink-0">
+                  HD View ⤢
+                </span>
               </div>
-              <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur text-[11px] font-mono text-white shrink-0">
-                HD View ⤢
-              </span>
-            </div>
-          </motion.div>
-        ))}
-      </div>
+            </motion.div>
+          ))}
+        </div>
+      )}
 
       {/* Full-Screen Native-Resolution HD Lightbox */}
       <AnimatePresence>

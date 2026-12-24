@@ -42,7 +42,7 @@ function drawCoverCrop(ctx: CanvasRenderingContext2D, img: HTMLImageElement, dw:
   ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh)
 }
 
-function ChromeFrameStand() {
+export function ChromeFrameStand() {
   const mountRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
