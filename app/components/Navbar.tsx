@@ -1,168 +1,152 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { AnimatePresence, motion } from 'framer-motion'
-import { useAmbientAudio } from './AudioContext'
-import CommandHudModals from './CommandHudModals'
+import { usePathname } from 'next/navigation'
+import { motion, AnimatePresence } from 'framer-motion'
 
-const coordinates = [
-  { label: '01. WORK', href: '/#work' },
-  { label: '02. ARSENAL', href: '/#arsenal' },
-  { label: '03. CHRONICLES', href: '/#chronicles' },
-  { label: '04. ARENA & VAULT', href: '/#arena' },
-  { label: '05. FIELD LOGS', href: '/#field-logs' },
-  { label: '06. ORIGIN', href: '/#origin' },
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Games', href: '/games' },
+  { label: 'Music', href: '/music' },
+  { label: 'Books', href: '/books' },
+  { label: 'Blogs', href: '/blogs' },
+  { label: 'Hobbies', href: '/hobbies' },
 ]
 
 export default function Navbar() {
-  const {
-    isAmbientOn,
-    toggleAmbient,
-    eqLevels,
-    setPaletteOpen,
-    setContactOpen,
-  } = useAmbientAudio()
+  const pathname = usePathname()
+  const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 20)
+    window.addEventListener('scroll', handleScroll)
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/'
+    if (href.startsWith('/#')) return false
+    return pathname === href || pathname.startsWith(href + '/')
+  }
+
   return (
-    <>
-      <header className="fixed top-3 left-0 right-0 z-50 px-3 sm:px-6 pointer-events-none">
-        <div className="max-w-[1320px] mx-auto h-16 glass-panel rounded-2xl px-4 sm:px-5 flex items-center justify-between gap-3 pointer-events-auto shadow-[0_12px_40px_rgba(0,0,0,0.6)]">
-          {/* Left Zone: Identity Anchor */}
-          <div className="flex items-center gap-3 shrink-0">
-            <Link
-              href="/"
-              className="font-mono font-bold text-sm tracking-tight text-[#E2E8F0] hover:text-[#00E5FF] transition-colors"
-            >
-              SURINDER <span className="text-[#00E5FF]">//</span> TECH
-            </Link>
-            <span className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#10B981]/10 border border-[#10B981]/30 font-mono text-[10px] text-[#10B981] tracking-wider">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
-              BUILDING AI SYSTEMS
-            </span>
-          </div>
+    <motion.header
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? 'py-3' : 'py-5'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+        {/* Logo */}
+        <Link href="/" className="font-display font-black text-xl tracking-tight">
+          <span className="text-accent">S</span>
+          <span className="text-text">K</span>
+        </Link>
 
-          {/* Center Zone: 6 Core World Coordinates */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {coordinates.map(item => (
+        {/* Nav Pills */}
+        <nav
+          className={`hidden lg:flex items-center gap-1 px-2 py-1.5 rounded-full transition-all duration-300 ${
+            scrolled
+              ? 'bg-surface/95 backdrop-blur-xl border border-border'
+              : 'bg-surface/70 backdrop-blur-md border border-border/50'
+          }`}
+        >
+          {navLinks.map((link) => {
+            const active = isActive(link.href)
+            return (
               <Link
-                key={item.label}
-                href={item.href}
-                className="px-2.5 py-1.5 rounded-lg font-mono text-[11px] tracking-wide text-[#94A3B8] hover:text-[#00E5FF] hover:bg-[#00E5FF]/10 transition-all whitespace-nowrap"
+                key={link.label}
+                href={link.href}
+                className={`relative px-3 xl:px-4 py-2 rounded-full text-xs xl:text-sm font-medium whitespace-nowrap transition-all duration-200 ${
+                  active ? 'text-bg bg-text' : 'text-muted hover:text-text'
+                }`}
               >
-                {item.label}
+                {link.label}
               </Link>
-            ))}
-          </nav>
+            )
+          })}
+        </nav>
 
-          {/* Right Zone: Audio Equalizer, ⌘K Palette, Initiate Contact */}
-          <div className="flex items-center gap-2 shrink-0">
-            {/* Ambient Audio Toggle + 4-bar Cyan Equalizer */}
-            <button
-              type="button"
-              onClick={toggleAmbient}
-              aria-label="Toggle ambient audio atmosphere"
-              className={`hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full border font-mono text-[10px] tracking-wider transition-all ${
-                isAmbientOn
-                  ? 'bg-[#00E5FF]/15 border-[#00E5FF]/50 text-[#00E5FF]'
-                  : 'bg-[#06090F]/70 border-[rgba(56,189,248,0.2)] text-[#94A3B8] hover:text-[#E2E8F0]'
-              }`}
-            >
-              <span>♪ ATMOSPHERE: {isAmbientOn ? 'ON' : 'OFF'}</span>
-              <span className="flex items-end gap-[2px] h-3 w-4">
-                {eqLevels.map((lvl, idx) => (
-                  <span
-                    key={idx}
-                    className="w-[2.5px] rounded-full bg-[#00E5FF] transition-all duration-100"
-                    style={{
-                      height: `${Math.round(lvl * 100)}%`,
-                      opacity: isAmbientOn ? 1 : 0.35,
-                    }}
-                  />
-                ))}
-              </span>
-            </button>
+        {/* CTA */}
+        <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="hidden lg:block">
+          <Link
+            href="/#contact"
+            className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-text text-bg text-sm font-semibold hover:bg-accent hover:text-white transition-all duration-200"
+          >
+            Book a Call
+          </Link>
+        </motion.div>
 
-            {/* Command Palette Trigger */}
-            <button
-              type="button"
-              onClick={() => setPaletteOpen(true)}
-              aria-label="Open command palette"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#06090F]/80 border border-[rgba(56,189,248,0.22)] font-mono text-[11px] text-[#94A3B8] hover:text-[#00E5FF] hover:border-[#00E5FF]/50 transition-all"
-            >
-              <span>⌘K</span>
-            </button>
-
-            {/* Primary CTA */}
-            <button
-              type="button"
-              onClick={() => setContactOpen(true)}
-              className="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#00E5FF]/10 border border-[#00E5FF]/55 font-mono text-[11px] font-semibold text-[#00E5FF] hover:bg-[#00E5FF] hover:text-[#06090F] transition-all glow-cyan whitespace-nowrap"
-            >
-              INITIATE CONTACT ↗
-            </button>
-
-            {/* Mobile Menu Button */}
-            <button
-              type="button"
-              onClick={() => setMobileOpen(v => !v)}
-              aria-label="Toggle mobile menu"
-              className="lg:hidden w-9 h-9 rounded-lg border border-[rgba(56,189,248,0.22)] flex items-center justify-center text-[#E2E8F0]"
-            >
-              {mobileOpen ? '✕' : '☰'}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Dropdown */}
-        <AnimatePresence>
-          {mobileOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              className="lg:hidden max-w-[1320px] mx-auto mt-2 glass-panel rounded-2xl p-4 pointer-events-auto shadow-2xl"
-            >
-              <div className="grid grid-cols-2 gap-2 mb-3">
-                {coordinates.map(item => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className="px-3 py-2.5 rounded-xl bg-[#06090F]/70 border border-[rgba(56,189,248,0.16)] font-mono text-[11px] text-[#E2E8F0] hover:border-[#00E5FF] hover:text-[#00E5FF]"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    toggleAmbient()
-                    setMobileOpen(false)
-                  }}
-                  className="flex-1 py-2.5 rounded-xl border border-[rgba(56,189,248,0.22)] font-mono text-[11px] text-[#00E5FF]"
-                >
-                  ♪ ATMOSPHERE: {isAmbientOn ? 'ON' : 'OFF'}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false)
-                    setContactOpen(true)
-                  }}
-                  className="flex-1 py-2.5 rounded-xl bg-[#00E5FF] text-[#06090F] font-mono text-[11px] font-bold"
-                >
-                  CONTACT ↗
-                </button>
-              </div>
-            </motion.div>
+        {/* Mobile hamburger */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen(o => !o)}
+          aria-label="Toggle navigation menu"
+          className="lg:hidden w-10 h-10 rounded-full bg-surface/90 border border-border flex items-center justify-center text-text"
+        >
+          {mobileOpen ? (
+            <span className="text-base">✕</span>
+          ) : (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
           )}
-        </AnimatePresence>
-      </header>
+        </button>
+      </div>
 
-      <CommandHudModals />
-    </>
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            className="lg:hidden mx-6 mt-3 p-4 rounded-2xl bg-surface/95 backdrop-blur-xl border border-border shadow-2xl"
+          >
+            <div className="grid grid-cols-2 gap-2">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                    isActive(link.href)
+                      ? 'bg-accent text-white'
+                      : 'bg-bg/70 text-muted hover:text-text border border-border/50'
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <Link
+                href="/gallery"
+                onClick={() => setMobileOpen(false)}
+                className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  isActive('/gallery')
+                    ? 'bg-accent text-white'
+                    : 'bg-bg/70 text-muted hover:text-text border border-border/50'
+                }`}
+              >
+                Gallery HD
+              </Link>
+              <Link
+                href="/#contact"
+                onClick={() => setMobileOpen(false)}
+                className="px-4 py-2.5 rounded-xl text-sm font-semibold bg-text text-bg text-center"
+              >
+                Book a Call
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   )
 }

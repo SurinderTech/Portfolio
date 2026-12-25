@@ -244,7 +244,7 @@ export default function ChessPage() {
                   }}
                   className={`py-2.5 px-4 rounded-xl text-sm font-medium border transition-all ${
                     mode === 'ai'
-                      ? 'bg-accent text-[#06090F] border-accent'
+                      ? 'bg-accent text-white border-accent'
                       : 'bg-bg text-muted border-border hover:text-text'
                   }`}
                 >
@@ -258,7 +258,7 @@ export default function ChessPage() {
                   }}
                   className={`py-2.5 px-4 rounded-xl text-sm font-medium border transition-all ${
                     mode === 'pvp'
-                      ? 'bg-accent text-[#06090F] border-accent'
+                      ? 'bg-accent text-white border-accent'
                       : 'bg-bg text-muted border-border hover:text-text'
                   }`}
                 >

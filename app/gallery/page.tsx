@@ -10,7 +10,7 @@ const ChromeFrameStand = dynamic(
   { ssr: false }
 )
 
-const categories = ['All', 'HACKATHONS', 'BUILDER SHOOTS', 'LIVE DEMOS'] as const
+const categories = ['All', 'Hackathons & Tech', 'Trips & Outdoors', 'Builder Life'] as const
 
 export default function StoryGalleryPage() {
   const [viewMode, setViewMode] = useState<'stories' | '3d'>('stories')
@@ -124,7 +124,7 @@ export default function StoryGalleryPage() {
                 }}
                 className={`px-4 py-2 rounded-full text-xs font-mono border transition-all ${
                   category === cat
-                    ? 'bg-accent text-[#06090F] border-accent'
+                    ? 'bg-accent text-white border-accent'
                     : 'bg-surface text-muted border-border hover:text-text'
                 }`}
               >
@@ -139,7 +139,7 @@ export default function StoryGalleryPage() {
             onClick={() => setViewMode('stories')}
             className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all ${
               viewMode === 'stories'
-                ? 'bg-accent text-[#06090F]'
+                ? 'bg-accent text-white'
                 : 'text-muted hover:text-text'
             }`}
           >
@@ -150,7 +150,7 @@ export default function StoryGalleryPage() {
             onClick={() => setViewMode('3d')}
             className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all ${
               viewMode === '3d'
-                ? 'bg-accent text-[#06090F]'
+                ? 'bg-accent text-white'
                 : 'text-muted hover:text-text'
             }`}
           >

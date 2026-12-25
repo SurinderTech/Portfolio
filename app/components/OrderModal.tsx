@@ -126,7 +126,7 @@ export default function OrderModal({ onClose, defaultService }: OrderModalProps)
                 <button
                   onClick={() => selected && setStep(2)}
                   disabled={!selected}
-                  className="w-full py-4 bg-accent text-[#06090F] rounded-xl font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-all"
+                  className="w-full py-4 bg-accent text-white rounded-xl font-semibold disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-all"
                 >
                   Continue →
                 </button>
@@ -185,7 +185,7 @@ export default function OrderModal({ onClose, defaultService }: OrderModalProps)
                   <button
                     onClick={() => form.name && form.email && setStep(3)}
                     disabled={!form.name || !form.email}
-                    className="flex-[2] py-4 bg-accent text-[#06090F] rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-all"
+                    className="flex-[2] py-4 bg-accent text-white rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-all"
                   >
                     Continue →
                   </button>
@@ -239,7 +239,7 @@ export default function OrderModal({ onClose, defaultService }: OrderModalProps)
                     disabled={!form.requirements}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.97 }}
-                    className="flex-[2] py-4 bg-accent text-[#06090F] rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-all glow-cyan"
+                    className="flex-[2] py-4 bg-accent text-white rounded-xl font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed hover:bg-accent/90 transition-all glow-red"
                   >
                     🚀 Confirm Order
                   </motion.button>

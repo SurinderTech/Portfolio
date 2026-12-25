@@ -20,28 +20,28 @@ export default function WorldPageShell({
   highlight,
   description,
   backHref = '/',
-  backLabel = 'Back to Command Center',
+  backLabel = 'Back to Home',
   children,
 }: WorldPageShellProps) {
   return (
-    <main className="min-h-screen bg-[#06090F] text-[#E2E8F0] overflow-x-hidden flex flex-col obsidian-grid">
+    <main className="min-h-screen bg-bg text-text overflow-x-hidden flex flex-col">
       <Navbar />
 
       <div className="flex-1 pt-28 pb-24">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
+        <div className="max-w-7xl mx-auto px-6">
           <div className="mb-10">
             <Link
               href={backHref}
-              className="inline-flex items-center gap-2 text-xs font-mono text-[#94A3B8] hover:text-[#00E5FF] transition-colors mb-6"
+              className="inline-flex items-center gap-2 text-xs font-mono text-muted hover:text-accent transition-colors mb-6"
             >
               ← {backLabel}
             </Link>
             <p className="section-label mb-3">{label}</p>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-[-0.03em] leading-tight mb-4">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-black leading-tight mb-4">
               {title}{' '}
-              <span className="gradient-text">{highlight}</span>
+              <span className="italic gradient-text">{highlight}</span>
             </h1>
-            <p className="text-[#94A3B8] max-w-2xl text-sm sm:text-base leading-relaxed">
+            <p className="text-muted max-w-2xl text-sm sm:text-base leading-relaxed">
               {description}
             </p>
           </div>

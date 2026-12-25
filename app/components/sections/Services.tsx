@@ -88,12 +88,12 @@ export default function Services({ onOrder }: { onOrder: (service?: string) => v
               viewport={{ once: true }}
               transition={{ delay: i * 0.08, duration: 0.6 }}
               className={`service-card relative p-6 rounded-2xl border bg-surface flex flex-col gap-4 ${s.highlight
-                  ? 'border-accent/60 glow-cyan'
+                  ? 'border-accent/60 glow-red'
                   : 'border-border hover:border-border/80'
                 }`}
             >
               {s.highlight && (
-                <div className="absolute -top-3 left-6 px-3 py-1 bg-accent text-[#06090F] text-xs font-bold rounded-full">
+                <div className="absolute -top-3 left-6 px-3 py-1 bg-accent text-white text-xs font-bold rounded-full">
                   ⭐ Most Popular
                 </div>
               )}
@@ -124,7 +124,7 @@ export default function Services({ onOrder }: { onOrder: (service?: string) => v
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className={`w-full py-3 rounded-xl font-semibold text-sm transition-all mt-2 ${s.highlight
-                    ? 'bg-accent text-[#06090F] hover:bg-accent/90'
+                    ? 'bg-accent text-white hover:bg-accent/90'
                     : 'border border-border text-text hover:border-accent hover:text-accent'
                   }`}
               >

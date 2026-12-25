@@ -8,25 +8,25 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
-        body: ['var(--font-body)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'serif'],
+        body: ['var(--font-body)', 'sans-serif'],
         mono: ['var(--font-mono)', 'monospace'],
       },
       colors: {
-        bg: '#06090F',
-        surface: 'rgba(14, 22, 36, 0.65)',
-        border: 'rgba(56, 189, 248, 0.18)',
-        accent: '#00E5FF',
-        accent2: '#3B82F6',
-        signal: '#10B981',
-        muted: '#94A3B8',
-        text: '#E2E8F0',
+        bg: '#080808',
+        surface: '#111111',
+        border: '#1e1e1e',
+        accent: '#e63946',
+        accent2: '#b5179e',
+        muted: '#555555',
+        text: '#f0f0f0',
       },
       animation: {
-        marquee: 'marquee 28s linear infinite',
-        marquee2: 'marquee2 28s linear infinite',
-        'spin-slow': 'spin 12s linear infinite',
-        float: 'float 6s ease-in-out infinite',
+        'marquee': 'marquee 25s linear infinite',
+        'marquee2': 'marquee2 25s linear infinite',
+        'spin-slow': 'spin 8s linear infinite',
+        'float': 'float 6s ease-in-out infinite',
+        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
       },
       keyframes: {
         marquee: {
@@ -39,7 +39,11 @@ module.exports = {
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-14px)' },
+          '50%': { transform: 'translateY(-20px)' },
+        },
+        pulseGlow: {
+          '0%, 100%': { boxShadow: '0 0 20px rgba(230, 57, 70, 0.3)' },
+          '50%': { boxShadow: '0 0 40px rgba(230, 57, 70, 0.8)' },
         },
       },
     },

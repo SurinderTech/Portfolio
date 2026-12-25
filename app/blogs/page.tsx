@@ -5,7 +5,7 @@ import { motion } from 'framer-motion'
 import WorldPageShell from '@/app/components/WorldPageShell'
 import { blogPosts } from '@/app/data/world'
 
-const tags = ['All', 'AGENTIC ARCHITECTURE', 'SYSTEMS DESIGN', 'FOUNDER NOTES'] as const
+const tags = ['All', 'AI Agents', 'System Design', 'Full-Stack', 'Builder Notes'] as const
 
 export default function BlogsPage() {
   const [selectedTag, setSelectedTag] = useState<(typeof tags)[number]>('All')
@@ -30,7 +30,7 @@ export default function BlogsPage() {
             onClick={() => setSelectedTag(tag)}
             className={`px-4 py-2 rounded-full text-xs font-mono border transition-all ${
               selectedTag === tag
-                ? 'bg-accent text-[#06090F] border-accent'
+                ? 'bg-accent text-white border-accent'
                 : 'bg-surface text-muted border-border hover:text-text'
             }`}
           >

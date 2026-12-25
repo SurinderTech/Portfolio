@@ -421,7 +421,7 @@ export default function Gallery({ onOrder }: { onOrder: (service?: string) => vo
             >
               <Link
                 href="/gallery"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-[#06090F] rounded-full text-sm font-semibold hover:bg-accent/90 transition-all shadow-lg"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-full text-sm font-semibold hover:bg-accent/90 transition-all shadow-lg"
               >
                 📸 Open Full HD Gallery →
               </Link>
