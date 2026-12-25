@@ -1,6 +1,7 @@
 'use client'
 import { motion, useInView } from 'framer-motion'
 import { useRef, useEffect, useState } from 'react'
+import { SocialLinks } from '../SocialLinks'
 
 function Counter({ end, label }: { end: number; label: string }) {
   const [count, setCount] = useState(0)
@@ -63,22 +64,7 @@ export default function About() {
             <p className="text-lg text-muted leading-relaxed mb-8">
               My code is built to last, helping your business reach the next level. 🚀
             </p>
-            <div className="flex gap-4">
-              <a
-                href="https://wa.me/919797486509"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-green-500 text-white rounded-full font-medium text-sm hover:bg-green-600 transition-all"
-              >
-                <span>📱</span> WhatsApp Me
-              </a>
-              <a
-                href="mailto:surinderkumar3182@gmail.com"
-                className="inline-flex items-center gap-2 px-6 py-3 border border-border text-text rounded-full font-medium text-sm hover:border-accent hover:text-accent transition-all"
-              >
-                <span>✉️</span> Email
-              </a>
-            </div>
+            <SocialLinks variant="pills" />
           </motion.div>
 
           {/* Right — Photo stack like parthh.in */}

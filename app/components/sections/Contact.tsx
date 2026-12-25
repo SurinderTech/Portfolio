@@ -1,6 +1,7 @@
 'use client'
 import { motion } from 'framer-motion'
 import { useState } from 'react'
+import { SocialLinks, WhatsAppLogo } from '../SocialLinks'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
@@ -48,35 +49,28 @@ export default function Contact() {
               href="https://wa.me/919797486509?text=Hi%20Surinder,%20I%20want%20to%20discuss%20a%20project!"
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.04 }}
-              whileTap={{ scale: 0.97 }}
-              className="inline-flex items-center gap-3 px-8 py-4 bg-green-500 text-white rounded-full font-semibold text-base hover:bg-green-600 transition-all mb-6 w-full justify-center"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              className="inline-flex items-center gap-3 px-8 py-4 bg-[#25D366] text-black rounded-full font-bold text-base hover:bg-[#22c35e] transition-all mb-6 w-full justify-center shadow-lg"
             >
-              <span className="text-2xl">📱</span>
+              <WhatsAppLogo className="w-6 h-6" />
               WhatsApp — +91 97974 86509
             </motion.a>
 
-            <motion.a
-              href="#"
-              whileHover={{ scale: 1.04 }}
-              className="inline-flex items-center gap-3 px-8 py-4 border border-border text-text rounded-full font-semibold text-base hover:border-accent hover:text-accent transition-all mb-8 w-full justify-center"
-            >
-              <span>📅</span>
-              Book Free Consultation
-            </motion.a>
+            {/* All Direct Contact & Social Channels with Full Logos */}
+            <div className="mb-8">
+              <p className="text-xs font-mono text-muted uppercase tracking-widest mb-3">
+                Direct Channels
+              </p>
+              <SocialLinks variant="cards" />
+            </div>
 
-            <div className="space-y-4">
-              <div className="flex items-center gap-3 text-muted">
-                <span className="text-accent">✉️</span>
-                <a href="mailto:surinderkumar3182@gmail.com" className="hover:text-text transition-colors">
-                  surinderkumar3182@gmail.com
-                </a>
-              </div>
-              <div className="flex items-center gap-3 text-muted">
+            <div className="space-y-3 text-sm text-muted">
+              <div className="flex items-center gap-3">
                 <span className="text-accent">📍</span>
                 <span>Punjab, India</span>
               </div>
-              <div className="flex items-center gap-3 text-muted">
+              <div className="flex items-center gap-3">
                 <span className="text-accent">⏱️</span>
                 <span>Typically responds within 2 hours</span>
               </div>

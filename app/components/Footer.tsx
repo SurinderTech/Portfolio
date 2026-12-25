@@ -1,5 +1,6 @@
 'use client'
 import Link from 'next/link'
+import { SocialLinks } from './SocialLinks'
 
 export default function Footer() {
   const year = new Date().getFullYear()
@@ -14,45 +15,10 @@ export default function Footer() {
               <span className="text-accent">S</span>
               <span className="text-text">K</span>
             </Link>
-            <p className="text-muted text-sm leading-relaxed mb-6 max-w-xs">
+            <p className="text-muted text-sm leading-relaxed mb-6 max-w-sm">
               Surinder Kumar — AI & Automation builder, Chess player, reader, and creator. Welcome to my digital world.
             </p>
-            <div className="flex gap-3">
-              <a
-                href="https://wa.me/919797486509"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-xs text-muted hover:text-green-400 hover:border-green-400 transition-all"
-                title="WhatsApp"
-              >
-                W
-              </a>
-              <a
-                href="mailto:surinderkumar3182@gmail.com"
-                className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-xs text-muted hover:text-accent hover:border-accent transition-all"
-                title="Email"
-              >
-                @
-              </a>
-              <a
-                href="https://www.linkedin.com/in/surinder-kumar-948343321"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-xs text-muted hover:text-blue-400 hover:border-blue-400 transition-all"
-                title="LinkedIn"
-              >
-                in
-              </a>
-              <a
-                href="https://github.com/SurinderTech"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-border flex items-center justify-center text-xs text-muted hover:text-text hover:border-text transition-all"
-                title="GitHub"
-              >
-                G
-              </a>
-            </div>
+            <SocialLinks variant="pills" />
           </div>
 
           {/* My World */}

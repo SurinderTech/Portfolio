@@ -1,6 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
+import { GitHubLogo } from '../SocialLinks'
 
 interface Project {
   title: string
@@ -268,7 +269,7 @@ export default function Projects({ onOrder }: { onOrder: (service?: string) => v
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-5 py-2.5 bg-surface border border-border rounded-full text-sm font-medium hover:border-accent hover:text-accent transition-all"
                     >
-                      💻 GitHub
+                      <GitHubLogo className="w-4 h-4" /> GitHub
                     </a>
                   )}
                   <button
