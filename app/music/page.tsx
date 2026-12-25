@@ -233,7 +233,7 @@ export default function MusicPage() {
                 onClick={() => setSelectedSingerIdx(idx)}
                 className={`px-4 py-2 rounded-full text-xs font-mono border transition-all ${
                   idx === selectedSingerIdx
-                    ? 'bg-accent text-white border-accent'
+                    ? 'bg-accent text-[#06090F] border-accent'
                     : 'bg-surface text-muted border-border hover:text-text'
                 }`}
               >
@@ -283,7 +283,7 @@ export default function MusicPage() {
               <button
                 type="button"
                 onClick={() => runSearch(activeSinger.name)}
-                className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-white text-xs font-semibold hover:bg-accent/90 transition-all"
+                className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-[#06090F] text-xs font-semibold hover:bg-accent/90 transition-all"
               >
                 🔍 Load Live {activeSinger.name} Songs →
               </button>
@@ -379,7 +379,7 @@ export default function MusicPage() {
                     <button
                       type="button"
                       onClick={togglePlayPause}
-                      className="px-5 py-2 rounded-full bg-accent text-white text-sm font-semibold hover:bg-accent/90 transition-all"
+                      className="px-5 py-2 rounded-full bg-accent text-[#06090F] text-sm font-semibold hover:bg-accent/90 transition-all"
                     >
                       {isPlaying ? '⏸ Pause' : '▶ Play'}
                     </button>
@@ -454,7 +454,7 @@ export default function MusicPage() {
               <button
                 type="submit"
                 disabled={searching}
-                className="px-6 py-3 rounded-xl bg-accent text-white text-sm font-semibold hover:bg-accent/90 disabled:opacity-50 transition-all"
+                className="px-6 py-3 rounded-xl bg-accent text-[#06090F] text-sm font-semibold hover:bg-accent/90 disabled:opacity-50 transition-all"
               >
                 {searching ? 'Searching...' : 'Search'}
               </button>
@@ -520,7 +520,7 @@ export default function MusicPage() {
                         <button
                           type="button"
                           onClick={() => playTrack(track)}
-                          className="px-3 py-1.5 rounded-lg bg-accent text-white text-xs font-semibold hover:bg-accent/90"
+                          className="px-3 py-1.5 rounded-lg bg-accent text-[#06090F] text-xs font-semibold hover:bg-accent/90"
                         >
                           {isCurrent && isPlaying ? 'Playing' : '▶ Play'}
                         </button>
@@ -580,7 +580,7 @@ export default function MusicPage() {
                     onClick={() => setActivePlaylistId(pl.id)}
                     className={`px-3.5 py-1.5 rounded-full text-xs font-mono border transition-all ${
                       active
-                        ? 'bg-accent text-white border-accent'
+                        ? 'bg-accent text-[#06090F] border-accent'
                         : 'bg-bg text-muted border-border hover:text-text'
                     }`}
                   >

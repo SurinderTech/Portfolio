@@ -61,7 +61,7 @@ export default function GamesPage() {
             <div className="flex flex-wrap gap-3">
               <Link
                 href="/games/chess"
-                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-accent text-white text-sm font-semibold hover:bg-accent/90 transition-all glow-red"
+                className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-accent text-[#06090F] text-sm font-semibold hover:bg-accent/90 transition-all glow-cyan"
               >
                 ♟️ Play Chess Now →
               </Link>

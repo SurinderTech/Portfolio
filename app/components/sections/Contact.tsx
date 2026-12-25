@@ -135,7 +135,7 @@ export default function Contact() {
                   type="submit"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
-                  className="w-full py-4 bg-accent text-white rounded-xl font-semibold text-sm hover:bg-accent/90 transition-all glow-red"
+                  className="w-full py-4 bg-accent text-[#06090F] rounded-xl font-semibold text-sm hover:bg-accent/90 transition-all glow-cyan"
                 >
                   Send Message →
                 </motion.button>

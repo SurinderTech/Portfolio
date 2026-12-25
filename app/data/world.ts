@@ -6,7 +6,8 @@ export interface GalleryPhoto {
   story: string
   date: string
   location: string
-  category: 'Hackathons & Tech' | 'Trips & Outdoors' | 'Builder Life'
+  outcome: string
+  category: 'HACKATHONS' | 'BUILDER SHOOTS' | 'LIVE DEMOS'
   featured?: boolean
 }
 
@@ -18,16 +19,22 @@ export interface BookStoryChapter {
 }
 
 export interface BookItem {
-  id: 'atomic-habits' | 'the-5am-club' | 'subtle-art' | 'psychology-of-money' | 'zero-to-one'
+  id:
+    | 'atomic-habits'
+    | 'the-5am-club'
+    | 'subtle-art'
+    | 'psychology-of-money'
+    | 'zero-to-one'
+    | 'do-epic-shit'
   title: string
   subtitle: string
   author: string
+  coverImage: string
   category: string
   status: 'Completed' | 'Reading'
-  progress: number
   rating: string
   accent: string
-  gradient: string
+  spineColor: string
   quote: string
   howItChangedMe: string
   takeaways: string[]
@@ -40,7 +47,7 @@ export interface BlogPost {
   excerpt: string
   date: string
   readTime: string
-  tag: 'AI Agents' | 'System Design' | 'Full-Stack' | 'Builder Notes'
+  tag: 'AGENTIC ARCHITECTURE' | 'SYSTEMS DESIGN' | 'FOUNDER NOTES'
   projectLink?: string
   sections: {
     heading: string
@@ -99,125 +106,112 @@ export const galleryPhotos: GalleryPhoto[] = [
   {
     id: 'innotech-hackathon',
     src: '/photo5.jpg',
-    title: 'INNO-TECH 2025 · Hackathon & Science City',
+    title: 'INNO-TECH 2025 · Science City Hackathon',
     subtitle: 'Pushpa Gujral Science City × IKGPTU',
     story:
-      'Two intense days of live demos, pitching prototypes, and debugging with teammates at Pushpa Gujral Science City (INNO-TECH 2025). Moments like these forged my love for shipping real products under tight deadlines.',
-    date: 'March 18–19, 2025',
+      'Built & pitched live AI/software prototypes across a 48-hour sprint with teammates at Pushpa Gujral Science City.',
+    date: 'MAR 2025',
     location: 'Kapurthala, Punjab',
-    category: 'Hackathons & Tech',
+    outcome: '48-Hour Sprint & Live Demo',
+    category: 'HACKATHONS',
     featured: true,
   },
   {
     id: 'squad-celebration',
     src: '/photo6.jpg',
-    title: 'Post-Sprint Squad Meetup',
-    subtitle: 'Friends, Ideas & Celebration',
+    title: 'Post-Hackathon Builder Crew',
+    subtitle: 'Team Debrief & Next Product Roadmap',
     story:
-      'Stepping out with the crew after long build weeks and tech events — sharing stories, food, and planning the next ambitious project together.',
-    date: 'Spring 2025',
+      'Stepping out with the engineering squad after live tech demos — planning the next AI product iteration.',
+    date: '2025',
     location: 'Punjab',
-    category: 'Hackathons & Tech',
+    outcome: 'Team Sprint Debrief',
+    category: 'HACKATHONS',
   },
   {
     id: 'mountain-snow-summit',
     src: '/photo9.jpg',
-    title: 'Fresh Snow at the Summit',
-    subtitle: 'Himalayan Escape · Cold Air, Clear Mind',
+    title: 'Himalayan Summit Reset',
+    subtitle: 'Zero Screens · High Altitude Clarity',
     story:
-      'Holding fresh mountain snow high above the valley. Getting away from screens and climbing into the mountains always resets perspective and brings fresh product clarity.',
-    date: 'Winter Trip',
+      'Holding fresh summit snow after an intense shipping streak — disconnecting to sharpen long-term product focus.',
+    date: 'WINTER',
     location: 'Himalayas',
-    category: 'Trips & Outdoors',
+    outcome: 'Summit Reset',
+    category: 'BUILDER SHOOTS',
     featured: true,
-  },
-  {
-    id: 'himalayan-road',
-    src: '/photo8.jpg',
-    title: 'Open Road Through the Peaks',
-    subtitle: 'Mountain Highway · Breathing Room',
-    story:
-      'Arms wide on a crisp mountain morning — reminding myself that life outside the terminal is just as important as the systems we build inside it.',
-    date: 'Winter Trip',
-    location: 'Mountain Pass',
-    category: 'Trips & Outdoors',
   },
   {
     id: 'python-builder',
     src: '/photo2.jpg',
-    title: 'Python Builder Mode',
-    subtitle: 'Where AI Agents & FastAPI Begin',
+    title: 'Python Core Builder Mode',
+    subtitle: 'Where FastAPI & Multi-Agent Graphs Start',
     story:
-      'Wearing the Python tee that started it all — from my earliest scripts and automations to building production FastAPI backends and autonomous AI agents.',
-    date: 'Studio Moment',
+      'Wearing the Python tee behind my earliest automations, OCR grounding pipelines, and production FastAPI backends.',
+    date: 'STUDIO',
     location: 'Punjab, India',
-    category: 'Builder Life',
+    outcome: 'AI Systems Origin',
+    category: 'BUILDER SHOOTS',
   },
   {
     id: 'deep-reading',
     src: '/photo4.jpg',
-    title: 'Offline Study & Books',
-    subtitle: 'Sharp Mindset Before Writing Code',
+    title: 'Offline Architecture & Reading',
+    subtitle: 'Mental Models Before Code',
     story:
-      'Flipping through pages away from notifications. Books like Atomic Habits, The 5 AM Club, and Zero to One sit behind every system I design.',
-    date: 'Reading Routine',
-    location: 'Study Room',
-    category: 'Builder Life',
+      'Reading Atomic Habits, The 5 AM Club, Psychology of Money, and Zero to One away from notifications.',
+    date: 'MORNING ROUTINE',
+    location: 'Study Desk',
+    outcome: 'Deep Focus Session',
+    category: 'BUILDER SHOOTS',
   },
   {
-    id: 'poolside-reset',
-    src: '/photo11.jpg',
-    title: 'Summer Poolside Recharge',
-    subtitle: 'Cooling Down After Shipping',
+    id: 'himalayan-road',
+    src: '/photo8.jpg',
+    title: 'Mountain Pass Perspective',
+    subtitle: 'Long-Horizon Thinking',
     story:
-      'Taking a breather in the pool after shipping intense client milestones — resting well so the next sprint stays sharp.',
-    date: 'Summer Break',
-    location: 'Outdoors',
-    category: 'Trips & Outdoors',
+      'Clear mountain roads and breathing space between deploying GrowthOS and VedaAI milestones.',
+    date: 'WINTER',
+    location: 'Mountain Pass',
+    outcome: 'Field Escape',
+    category: 'LIVE DEMOS',
   },
   {
     id: 'music-groove',
     src: '/photo3.jpg',
-    title: 'Headphones On, World Off',
-    subtitle: 'Rhythm & Flow State',
+    title: 'Coding Frequency Session',
+    subtitle: 'Headphones On · Flow State Locked',
     story:
-      'Headphones locked in, music playing — whether celebrating traditions or looping Taylor Swift, Ariana Grande, and Selena Gomez during late-night builds.',
-    date: 'Off-Screen Vibe',
+      'Taylor Swift, Ariana Grande, and Selena Gomez on loop during late-night UI engineering.',
+    date: 'LATE NIGHT',
     location: 'Home Studio',
-    category: 'Builder Life',
+    outcome: 'Flow State',
+    category: 'LIVE DEMOS',
   },
   {
     id: 'mirror-frame',
     src: '/photo7.jpg',
-    title: 'Quiet Confidence',
-    subtitle: 'Everyday Builder Snapshot',
+    title: 'Builder Day Check-In',
+    subtitle: 'Campus → Product Launch',
     story:
-      'A crisp candid frame before heading out for college, meetings, and another day of learning and building.',
+      'Heading out for client syncs, college engineering labs, and product demos.',
     date: '2025',
     location: 'Punjab',
-    category: 'Builder Life',
+    outcome: 'Daily Ops',
+    category: 'BUILDER SHOOTS',
   },
   {
-    id: 'red-jacket-1',
-    src: '/photo1.jpg',
-    title: 'Late-Evening Walk',
-    subtitle: 'Red Jacket · Always Moving Forward',
+    id: 'poolside-reset',
+    src: '/photo11.jpg',
+    title: 'Post-Launch Recovery Cycle',
+    subtitle: 'Rest & Reset Between Sprints',
     story:
-      'Paused in the corridor between late-evening brainstorming sessions and coding sprints.',
-    date: '2025',
-    location: 'Campus',
-    category: 'Builder Life',
-  },
-  {
-    id: 'red-jacket-2',
-    src: '/photo10.jpg',
-    title: 'High Energy Mode',
-    subtitle: 'Ready for the Next Launch',
-    story:
-      'Lighthearted energy after crossing another milestone off the roadmap.',
-    date: '2025',
-    location: 'Campus',
-    category: 'Builder Life',
+      'Twin cycles of intense focus and real recovery — keeping shipping stamina sustainable.',
+    date: 'SUMMER',
+    location: 'Outdoors',
+    outcome: 'Sprint Recovery',
+    category: 'LIVE DEMOS',
   },
 ]
 
@@ -225,35 +219,35 @@ export const favoriteSingers: SingerProfile[] = [
   {
     id: 'taylor',
     name: 'Taylor Swift',
-    eraTitle: 'Eras · Storytelling & Midnights Loop',
-    vibe: 'Synth-Pop · Storytelling · Late-Night Code',
-    accent: '#e63946',
+    eraTitle: 'Midnights & 1989 · Synth-Pop Coding Loop',
+    vibe: 'SYNTH-POP • STORYTELLING • 2 AM BUILD',
+    accent: '#00E5FF',
     photos: ['/singers/taylor-1.jpg', '/singers/taylor-2.jpg', '/singers/taylor-3.jpg'],
     signatureTracks: ['Cruel Summer', 'Anti-Hero', 'Blank Space', 'Style'],
     whyOnLoop:
-      'Unmatched storytelling, addictive synth hooks, and bridge energy that keeps momentum alive at 2 AM while refactoring complex components.',
+      'Unmatched storytelling and addictive synth momentum that keeps late-night LangGraph & React refactors flowing smoothly.',
   },
   {
     id: 'ariana',
     name: 'Ariana Grande',
-    eraTitle: 'Vocals · Eternal Sunshine & R&B Pop',
-    vibe: 'Crisp Vocals · Smooth R&B · Flow State',
-    accent: '#b5179e',
+    eraTitle: 'eternal sunshine · Crisp R&B Pop Focus',
+    vibe: 'R&B POP • VOCAL LAYERS • UI POLISH',
+    accent: '#3B82F6',
     photos: ['/singers/ariana-1.jpg', '/singers/ariana-2.jpg', '/singers/ariana-3.jpg'],
     signatureTracks: ['7 rings', "we can't be friends", 'positions', 'into you'],
     whyOnLoop:
-      'Effortless vocal harmonies and sleek basslines that keep deep UI/UX design sessions feeling calm, confident, and fast.',
+      'Clean basslines and effortless vocal harmonies that keep UI design and Framer Motion tuning crisp and effortless.',
   },
   {
     id: 'selena',
     name: 'Selena Gomez',
-    eraTitle: 'Dreamy Pop · Calm Midnight Energy',
-    vibe: 'Atmospheric · Melodic · Focus Mode',
-    accent: '#0ea5e9',
+    eraTitle: 'Rare & Calm Midnight Energy',
+    vibe: 'ATMOSPHERIC • MELODIC • DEEP SYSTEMS',
+    accent: '#10B981',
     photos: ['/singers/selena-1.jpg', '/singers/selena-2.jpg', '/singers/selena-3.jpg'],
     signatureTracks: ['Calm Down', 'Lose You to Love Me', 'Wolves', 'Same Old Love'],
     whyOnLoop:
-      'Warm, mellow pop textures — perfect when reading docs, designing backend schemas, or debugging edge cases without stress.',
+      'Warm atmospheric pop ideal for reading docs, designing PostgreSQL schemas, and debugging production edge cases calmly.',
   },
 ]
 
@@ -346,128 +340,89 @@ export const defaultTracks: MusicTrack[] = [
 
 export const booksList: BookItem[] = [
   {
+    id: 'zero-to-one',
+    title: 'Zero to One',
+    subtitle: 'Notes on Startups, or How to Build the Future',
+    author: 'Peter Thiel',
+    coverImage: '/books/zero-to-one.jpg',
+    category: 'Startups & Innovation',
+    status: 'Completed',
+    rating: '4.9 / 5',
+    accent: '#00E5FF',
+    spineColor: '#EA580C',
+    quote:
+      'Doing what someone else already knows how to do takes the world from 1 to n. Creating something new takes it from 0 to 1.',
+    howItChangedMe:
+      'Pushed me to engineer original AI-native platforms like GrowthOS, VedaAI, and Operator AI instead of generic wrappers.',
+    takeaways: [
+      'Go from 0 → 1 (vertical breakthrough) rather than 1 → n (copying competition).',
+      'Engineer technology 10× better than legacy alternatives in a focused wedge first.',
+      'Pair deep systems engineering with clear distribution.',
+    ],
+    chapters: [
+      {
+        step: 'AXIS 0 → 1',
+        heading: 'Vertical Innovation vs Horizontal Copying',
+        summary: 'Creating new capabilities compounds value; copying existing SaaS erodes margins.',
+        metric: '10× Edge',
+      },
+      {
+        step: 'SECRETS',
+        heading: 'Build What Others Overlook',
+        summary: 'Find technical bottlenecks everyone accepts as normal—like handwritten OCR grading—and automate them.',
+        metric: 'Contrarian Truth',
+      },
+      {
+        step: '7 QUESTIONS',
+        heading: 'Engineering + Timing + Distribution',
+        summary: 'Durable startups align technical breakthroughs with real-world urgency.',
+        metric: 'Build + Ship',
+      },
+    ],
+  },
+  {
     id: 'atomic-habits',
     title: 'Atomic Habits',
     subtitle: 'Tiny Changes, Remarkable Results',
     author: 'James Clear',
+    coverImage: '/books/atomic-habits.jpg',
     category: 'Systems & Habits',
     status: 'Completed',
-    progress: 100,
     rating: '5.0 / 5',
-    accent: '#f59e0b',
-    gradient: 'from-amber-900/35 via-surface to-bg',
+    accent: '#F59E0B',
+    spineColor: '#D97706',
     quote: 'You do not rise to the level of your goals. You fall to the level of your systems.',
     howItChangedMe:
-      'Directly inspired the daily execution loops inside GrowthOS and my habit of shipping at least one meaningful commit every single day.',
+      'Directly inspired the daily execution loops in GrowthOS and my #100DaysOfCode shipping streak.',
     takeaways: [
-      '1% better every day compounds into 37.78× growth over a year.',
-      'Make good habits obvious, attractive, easy, and satisfying.',
-      'Build an environment where deep coding starts with zero friction.',
+      '1% daily compounding produces 37.78× improvement over a single year.',
+      'Design your environment so deep coding begins with zero friction.',
+      'Identity-based habits outlast short-lived bursts of motivation.',
     ],
     chapters: [
       {
         step: 'LAW 01',
-        heading: 'Cue — Design Your Environment',
-        summary: 'Keep your code workspace, checklist, and focus playlist one click away so starting requires zero willpower.',
+        heading: 'Cue — Frictionless Environment',
+        summary: 'Keep your terminal, checklist, and focus track one click away.',
         metric: '1.01³⁶⁵ = 37.78×',
       },
       {
         step: 'LAW 02',
-        heading: 'Craving — Identity-Based Habits',
-        summary: 'Shift from "I want to build apps" to "I am a builder who ships every day."',
-        metric: 'Identity > Outcome',
+        heading: 'Craving — Identity Shift',
+        summary: 'Act like a builder who ships production code daily.',
+        metric: 'Identity > Goal',
       },
       {
         step: 'LAW 03',
-        heading: 'Response — The Two-Minute Rule',
-        summary: 'Break intimidating architectures into a two-minute first step — once momentum starts, flow follows.',
+        heading: 'Response — Two-Minute Entry',
+        summary: 'Start any complex task with two minutes of focused execution.',
         metric: 'Start < 120s',
       },
       {
         step: 'LAW 04',
         heading: 'Reward — Never Miss Twice',
-        summary: 'Track streaks visually; if one day breaks, protect the system by rebounding immediately the next.',
-        metric: 'Zero Double-Zero',
-      },
-    ],
-  },
-  {
-    id: 'the-5am-club',
-    title: 'The 5 AM Club',
-    subtitle: 'Own Your Morning. Elevate Your Life.',
-    author: 'Robin Sharma',
-    category: 'Discipline & Focus',
-    status: 'Completed',
-    progress: 100,
-    rating: '4.9 / 5',
-    accent: '#ec4899',
-    gradient: 'from-pink-900/30 via-surface to-bg',
-    quote: 'All change is hard at first, messy in the middle and gorgeous at the end.',
-    howItChangedMe:
-      'Taught me to protect the quiet early-morning Victory Hour for deep learning and uninterrupted architecture before notifications begin.',
-    takeaways: [
-      'The 20/20/20 Rule turns the first hour of the morning into unbeatable momentum.',
-      'Balance all 4 Interior Empires: Mindset, Heartset, Healthset, and Soulset.',
-      'Elite performance relies on twin cycles of intense focus and deep recovery.',
-    ],
-    chapters: [
-      {
-        step: '5:00 – 5:20',
-        heading: 'Move — Ignite Energy',
-        summary: '20 minutes of intense movement to clear morning fog, drop cortisol, and release dopamine & BDNF before touching a screen.',
-        metric: '20 Min Sweat',
-      },
-      {
-        step: '5:20 – 5:40',
-        heading: 'Reflect — Plan & Journal',
-        summary: '20 minutes of quiet reflection, gratitude, and writing down the top 1–2 engineering priorities for the day.',
-        metric: '20 Min Clarity',
-      },
-      {
-        step: '5:40 – 6:00',
-        heading: 'Grow — Read & Study',
-        summary: '20 minutes reading engineering papers, books, or studying system architecture while the world sleeps.',
-        metric: '20 Min Mastery',
-      },
-    ],
-  },
-  {
-    id: 'subtle-art',
-    title: 'The Subtle Art of Not Giving a F*ck',
-    subtitle: 'A Counterintuitive Approach to Living a Good Life',
-    author: 'Mark Manson',
-    category: 'Clarity & Mindset',
-    status: 'Completed',
-    progress: 100,
-    rating: '4.8 / 5',
-    accent: '#f97316',
-    gradient: 'from-orange-900/35 via-surface to-bg',
-    quote: 'Who you are is defined by what you are willing to struggle for.',
-    howItChangedMe:
-      'Helped me stop chasing vanity metrics or perfectionism, and instead direct 100% of my energy toward hard engineering problems I truly care about.',
-    takeaways: [
-      'You have a limited budget of attention — spend it only on things that matter.',
-      'Action creates inspiration, not the other way around ("Do Something" principle).',
-      'True confidence comes from accepting flaws, shipping anyway, and iterating.',
-    ],
-    chapters: [
-      {
-        step: 'SHIFT 01',
-        heading: 'Choose Your Struggles',
-        summary: 'Every meaningful build comes with bugs and rejection; love the struggle of debugging and shipping.',
-        metric: 'Signal > Noise',
-      },
-      {
-        step: 'SHIFT 02',
-        heading: 'The "Do Something" Principle',
-        summary: 'Action → Inspiration → Motivation. Don’t wait to feel ready before building and launching.',
-        metric: 'Ship First',
-      },
-      {
-        step: 'SHIFT 03',
-        heading: 'Rejection Makes You Stronger',
-        summary: 'Saying no to distractions gives deep focus and your craft the room to compound.',
-        metric: 'Focused Energy',
+        summary: 'Protect consistency by rebounding immediately after any break.',
+        metric: '#100DaysOfCode',
       },
     ],
   },
@@ -476,78 +431,154 @@ export const booksList: BookItem[] = [
     title: 'The Psychology of Money',
     subtitle: 'Timeless Lessons on Wealth, Greed, and Happiness',
     author: 'Morgan Housel',
-    category: 'Wealth & Long-Term Thinking',
+    coverImage: '/books/psychology-of-money.jpg',
+    category: 'Long-Term Thinking',
     status: 'Completed',
-    progress: 100,
     rating: '5.0 / 5',
-    accent: '#10b981',
-    gradient: 'from-emerald-900/35 via-surface to-bg',
-    quote: 'The highest form of wealth is the ability to wake up every morning and say, "I can do whatever I want today."',
+    accent: '#10B981',
+    spineColor: '#059669',
+    quote:
+      'The highest form of wealth is the ability to wake up every morning and say, "I can do whatever I want today."',
     howItChangedMe:
-      'Shaped how I think about building sustainable software assets, keeping room for error, and optimizing for long-term freedom over short-term hype.',
+      'Shaped how I architect software assets with room for error and optimize for long-term autonomy over short-term noise.',
     takeaways: [
-      'Behavior and patience matter far more than raw intelligence in compounding.',
-      'Wealth is what you do NOT spend — freedom and optionality are the ultimate ROI.',
-      'Always leave Room for Error in both financial plans and system engineering.',
+      'Consistency and time beat short-term genius in compounding.',
+      'True wealth is optionality and control over your calendar.',
+      'Always engineer Room for Error into systems and plans.',
     ],
     chapters: [
       {
         step: 'PRINCIPLE 01',
-        heading: 'Confounding Compounding',
-        summary: 'Shut up and wait — small consistent gains over long horizons beat flashy one-off wins every single time.',
+        heading: 'Quiet Compounding',
+        summary: 'Small consistent technical gains over years outperform flashy one-off sprints.',
         metric: 'Time × Consistency',
       },
       {
         step: 'PRINCIPLE 02',
-        heading: 'Tail Events Drive Everything',
-        summary: 'Out of 100 experiments or products, a handful of breakthrough projects define your whole trajectory.',
+        heading: 'Tail Events Drive Outcomes',
+        summary: 'A few breakthrough products define an entire career—keep shipping.',
         metric: 'Power Law',
       },
       {
         step: 'PRINCIPLE 03',
-        heading: 'Freedom Over Flash',
-        summary: 'Control over your time and creative autonomy beats chasing external status symbols.',
-        metric: 'True Wealth = Time',
+        heading: 'Room for Error',
+        summary: 'Resilient systems expect failure and recover cleanly.',
+        metric: 'Zero Fragility',
       },
     ],
   },
   {
-    id: 'zero-to-one',
-    title: 'Zero to One',
-    subtitle: 'Notes on Startups, or How to Build the Future',
-    author: 'Peter Thiel',
-    category: 'Startups & Innovation',
+    id: 'do-epic-shit',
+    title: 'Do Epic Shit',
+    subtitle: 'Practical Reflections on Work, Mindset & Action',
+    author: 'Ankur Warikoo',
+    coverImage: '/books/do-epic-shit.png',
+    category: 'Execution & Ownership',
     status: 'Completed',
-    progress: 100,
-    rating: '4.9 / 5',
-    accent: '#0ea5e9',
-    gradient: 'from-sky-900/35 via-surface to-bg',
-    quote: 'Doing what someone else already knows how to do takes the world from 1 to n. Creating something new takes it from 0 to 1.',
+    rating: '4.8 / 5',
+    accent: '#EAB308',
+    spineColor: '#CA8A04',
+    quote:
+      'Failure is not the opposite of success; it is the tuition you pay to learn faster than everyone else.',
     howItChangedMe:
-      'Pushed me to build original AI-native products like GrowthOS and Autonomous Job Agent instead of generic clones.',
+      'Reinforced bias toward action—launching early prototypes, taking real user feedback, and iterating fearlessly.',
     takeaways: [
-      'Go from 0 → 1 (vertical breakthrough innovation), not 1 → n (copying competition).',
-      'Build technology 10× better than existing alternatives in a focused niche first.',
-      'Every durable product balances engineering mastery with clear distribution.',
+      'Action removes anxiety faster than over-planning.',
+      'Own your mistakes publicly and turn them into engineering fuel.',
+      'Consistency makes ordinary builders extraordinary.',
     ],
     chapters: [
       {
-        step: 'AXIS 0 → 1',
-        heading: 'Vertical Progress vs Horizontal Copying',
-        summary: 'Copying existing SaaS gives diminishing margins; inventing new workflows creates category ownership.',
-        metric: '10× Better',
+        step: 'MINDSET 01',
+        heading: 'Bias Toward Action',
+        summary: 'Ship the v1, put it in front of real users, and refine with telemetry.',
+        metric: 'Ship > Wait',
       },
       {
-        step: 'SECRETS',
-        heading: 'Find What Nobody Is Building Yet',
-        summary: 'Ask: "What important truth do very few people agree with you on?" — build the answer.',
-        metric: 'Contrarian Truth',
+        step: 'MINDSET 02',
+        heading: 'Self-Awareness Loop',
+        summary: 'Audit how you spend energy, attention, and late-night focus hours.',
+        metric: 'Daily Audit',
       },
       {
-        step: '7 QUESTIONS',
-        heading: 'Engineering + Timing + Distribution',
-        summary: 'Great tech alone isn’t enough — align engineering edge, market timing, and durable distribution.',
-        metric: 'Build + Distribute',
+        step: 'MINDSET 03',
+        heading: 'Fail Fast, Compound Faster',
+        summary: 'Every failed experiment sharpens judgment for the winning build.',
+        metric: 'Iterate Daily',
+      },
+    ],
+  },
+  {
+    id: 'subtle-art',
+    title: 'The Subtle Art of Not Giving a F*ck',
+    subtitle: 'A Counterintuitive Approach to Living a Good Life',
+    author: 'Mark Manson',
+    coverImage: '/books/subtle-art.jpg',
+    category: 'Clarity & Focus',
+    status: 'Completed',
+    rating: '4.8 / 5',
+    accent: '#F97316',
+    spineColor: '#EA580C',
+    quote: 'Who you are is defined by what you are willing to struggle for.',
+    howItChangedMe:
+      'Kept me focused on hard, meaningful engineering challenges instead of vanity noise.',
+    takeaways: [
+      'Attention is finite—invest it strictly in what matters.',
+      'Action creates motivation ("Do Something" principle).',
+      'Embrace debugging and iteration as part of the craft.',
+    ],
+    chapters: [
+      {
+        step: 'SHIFT 01',
+        heading: 'Signal Over Noise',
+        summary: 'Say no to trivial distractions so deep systems work thrives.',
+        metric: 'Focus Filter',
+      },
+      {
+        step: 'SHIFT 02',
+        heading: 'The Do Something Principle',
+        summary: 'Action → Inspiration → Momentum.',
+        metric: 'Start Now',
+      },
+    ],
+  },
+  {
+    id: 'the-5am-club',
+    title: 'The 5 AM Club',
+    subtitle: 'Own Your Morning. Elevate Your Life.',
+    author: 'Robin Sharma',
+    coverImage: '/books/the-5am-club.jpg',
+    category: 'Discipline & Morning Victory',
+    status: 'Completed',
+    rating: '4.9 / 5',
+    accent: '#3B82F6',
+    spineColor: '#2563EB',
+    quote: 'All change is hard at first, messy in the middle and gorgeous at the end.',
+    howItChangedMe:
+      'Gave structure to my early-morning study blocks and twin-cycle balance of sprint focus and recovery.',
+    takeaways: [
+      'The 20/20/20 Victory Hour builds unstoppable morning clarity.',
+      'Balance Mindset, Heartset, Healthset, and Soulset.',
+      'Pair intense build cycles with real recovery.',
+    ],
+    chapters: [
+      {
+        step: '5:00 – 5:20',
+        heading: 'Move — Ignite Energy',
+        summary: '20 minutes of movement before touching screens.',
+        metric: '20 Min Move',
+      },
+      {
+        step: '5:20 – 5:40',
+        heading: 'Reflect — Plan Priorities',
+        summary: 'Define the 1–2 high-leverage engineering wins for the day.',
+        metric: '20 Min Plan',
+      },
+      {
+        step: '5:40 – 6:00',
+        heading: 'Grow — Deep Study',
+        summary: 'Read architecture papers and systems engineering notes.',
+        metric: '20 Min Study',
       },
     ],
   },
@@ -555,114 +586,100 @@ export const booksList: BookItem[] = [
 
 export const blogPosts: BlogPost[] = [
   {
-    slug: 'building-growthos-multi-agent-execution',
-    title: 'How I Built GrowthOS with LangGraph Multi-Agent Orchestration',
+    slug: 'eliminating-ocr-hallucinations-vedaai-visual-grounding',
+    title: 'Eliminating OCR Hallucinations in Handwritten Grading with Visual Grounding',
     excerpt:
-      'Lessons from turning passive productivity lists into a real-time AI execution operating system using Next.js, FastAPI, PostgreSQL, and LangGraph.',
-    date: 'Dec 2026',
-    readTime: '5 min read',
-    tag: 'AI Agents',
-    projectLink: 'https://www.growthosai.tech',
+      'How VedaAI parses multi-column question papers into hierarchical graphs, grounds OCR bounding boxes, and maps out-of-order student answers back to original evidence.',
+    date: 'DEC 2026',
+    readTime: '5 MIN READ',
+    tag: 'AGENTIC ARCHITECTURE',
+    projectLink: 'https://veda-ai-assingment.vercel.app',
     sections: [
       {
-        heading: 'Why Passive To-Do Apps Fail Builders',
+        heading: 'Why Raw OCR Breaks on Student Answer Sheets',
         body: [
-          'Most developers do not struggle from lack of courses or bookmarks — they stall from decision fatigue and zero feedback loops.',
-          'With GrowthOS, I wanted an environment where AI agents actively schedule, prioritize, and adapt tasks around real engineering velocity rather than acting as another passive note database.',
+          'Students write answers out of order, cross out paragraphs, and span multiple columns. Feeding raw ungrounded text straight into an LLM leads to hallucinated rubric scores.',
+          'VedaAI solves this by preserving exact spatial bounding boxes alongside a structured graph of question → sub-question dependencies.',
         ],
       },
       {
-        heading: 'Separating Planning Agents from Execution Nodes',
+        heading: 'Graph Hierarchy + Evidence Navigation',
         body: [
-          'Using LangGraph allowed me to model each responsibility as an explicit state node: context retrieval, task decomposition, priority scoring, and schedule synthesis.',
-          'Instead of one giant brittle prompt, smaller deterministic nodes with Pydantic-validated outputs made retries and observability drastically easier.',
+          'Each extracted block retains normalized page coordinates so examiners can click any graded score and jump directly to the exact handwritten region on the scanned sheet.',
         ],
-        code: `// Pattern: typed state handoff between agents
-interface ExecutionState {
-  userGoal: string
-  activeTasks: TaskNode[]
-  nextAction: string
+        code: `interface GroundedRegion {
+  questionId: string
+  page: number
+  bbox: [number, number, number, number]
+  ocrText: string
   confidence: number
 }`,
       },
+    ],
+  },
+  {
+    slug: 'building-growthos-multi-agent-execution',
+    title: 'Architecting GrowthOS: Real-Time State Sync, Leaderboards & AI Challenges',
+    excerpt:
+      'Inside the architecture of GrowthOS — combining timed CSE competitive assessments, skill leaderboards, and LangGraph agent workflows into one low-latency ecosystem.',
+    date: 'DEC 2026',
+    readTime: '4 MIN READ',
+    tag: 'SYSTEMS DESIGN',
+    projectLink: 'https://www.growthosai.tech',
+    sections: [
       {
-        heading: 'Shipping Fast Without Sacrificing Reliability',
+        heading: 'Turning Passive Study Into Active Execution',
         body: [
-          'Pairing a FastAPI backend with OpenRouter model routing lets us balance speed and reasoning quality per step, while keeping PostgreSQL as the single source of truth.',
+          'Most learning platforms show static videos with zero real-time feedback. GrowthOS pairs timed competitive coding & CSE quizzes with live leaderboards and AI agent challenges.',
         ],
+      },
+      {
+        heading: 'Deterministic Agent Nodes with FastAPI + LangGraph',
+        body: [
+          'Separating planning, recommendation, and challenge evaluation into typed graph nodes keeps response latency predictable while persisting clean telemetry in PostgreSQL.',
+        ],
+        code: `interface ExecutionState {
+  userId: string
+  activeTrack: 'CSE' | 'AI' | 'FullStack'
+  leaderboardRank: number
+  nextChallengeId: string
+}`,
       },
     ],
   },
   {
-    slug: 'three-layer-deduplication-autonomous-job-agent',
-    title: 'Designing 3-Layer Deduplication in an Autonomous Job Agent',
+    slug: 'operator-ai-voice-to-crm-pipeline',
+    title: 'Designing Operator AI: From Inbound Voice Call to HubSpot CRM & Calendar Lock',
     excerpt:
-      'How to prevent duplicate WhatsApp & Email job alerts when scraping dozens of feeds concurrently with Celery, Redis, and LLMs.',
-    date: 'Dec 2026',
-    readTime: '4 min read',
-    tag: 'System Design',
-    projectLink: 'https://autonomous-job-agent-omega.vercel.app',
+      'How we engineered an autonomous sales & operations agent with idempotent telephony webhooks, intent extraction, CRM retry queues, and double-booking prevention.',
+    date: 'DEC 2026',
+    readTime: '6 MIN READ',
+    tag: 'AGENTIC ARCHITECTURE',
+    projectLink: 'https://operator-ai-ten.vercel.app',
     sections: [
       {
-        heading: 'The Duplicate Alert Problem',
+        heading: 'Why Voice Agents Need Idempotent Tool Pipelines',
         body: [
-          'Job boards repost identical roles with slightly changed URLs, tracking parameters, or company abbreviations. Sending the same alert twice immediately breaks user trust.',
-        ],
-      },
-      {
-        heading: 'Three Layers of Defense',
-        body: [
-          'Layer 1 normalizes canonical URLs and strips UTM query strings before hitting the database.',
-          'Layer 2 computes fuzzy similarity (RapidFuzz) on normalized company + title pairs so cross-posted listings are caught in milliseconds.',
-          'Layer 3 caches recent fingerprint hashes in Redis before queuing the 6-criterion LLM matcher in Celery — saving tokens and keeping WhatsApp notifications crisp.',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'realtime-webrtc-ai-avatars-interviewai',
-    title: 'Engineering Real-Time AI Mock Interviews with Live Video Avatars',
-    excerpt:
-      'Inside InterviewAI: combining WebRTC video streams, adaptive follow-up questioning, and Three.js visuals in Next.js.',
-    date: 'Nov 2026',
-    readTime: '6 min read',
-    tag: 'Full-Stack',
-    projectLink: 'https://interview-ai-n.vercel.app',
-    sections: [
-      {
-        heading: 'Beyond Text-Box Mock Interviews',
-        body: [
-          'Real interviews test communication under live visual presence, pacing, and follow-up pressure — not typing into a chat box.',
-          'In InterviewAI, connecting Tavus live WebRTC video avatars made every follow-up question respond directly to what the candidate just explained.',
-        ],
-      },
-      {
-        heading: 'Keeping the UI Responsive at 60fps',
-        body: [
-          'Streaming video alongside interactive analytics requires careful separation between media layers and React state updates so animations never stutter during an interview.',
+          'An AI receptionist that sounds natural but double-books appointments or drops CRM updates fails in production.',
+          'Operator AI separates speech understanding from deterministic tool execution: every HubSpot upsert and Google Calendar slot check runs behind strict conflict checks and durable retry workers.',
         ],
       },
     ],
   },
   {
     slug: 'late-night-coding-rituals-chess-and-music',
-    title: 'Why Chess, Music Loops, and Side Projects Sharpen Engineering Instincts',
+    title: 'Why Chess, Coding Frequency, and 100 Days of Code Compound Together',
     excerpt:
-      'Reflections on pattern recognition, Taylor Swift / Ariana / Selena playlists, and building things you genuinely enjoy using.',
-    date: 'Nov 2026',
-    readTime: '3 min read',
-    tag: 'Builder Notes',
+      'Lessons from balancing C++ STL foundations, blitz chess tactics, and late-night product shipping with Taylor Swift, Ariana Grande, and Selena Gomez on loop.',
+    date: 'NOV 2026',
+    readTime: '3 MIN READ',
+    tag: 'FOUNDER NOTES',
+    projectLink: 'https://interview-ai-n.vercel.app',
     sections: [
       {
-        heading: 'Pattern Recognition Under Time Pressure',
+        heading: 'Pattern Recognition Under Pressure',
         body: [
-          'Playing quick 5-minute Blitz chess teaches the same instinct you need when debugging production incidents: scan threats first, calculate two moves ahead, and avoid tunnel vision.',
-        ],
-      },
-      {
-        heading: 'Protecting Deep Work Hours',
-        body: [
-          'Put your favourite playlist on loop, silence non-urgent tabs, pick one concrete problem to solve, and ship it before closing the laptop.',
+          'Blitz chess and production incident debugging reward the exact same habit: scan threats early, evaluate branches calmly, and execute cleanly.',
         ],
       },
     ],
@@ -673,49 +690,37 @@ export const gamesList: GameItem[] = [
   {
     id: 'chess',
     title: 'Chess Arena',
-    genre: 'Strategy · Board Game',
+    genre: 'STRATEGY • BOARD ENGINE',
     emoji: '♟️',
     status: 'Playable Live Here',
     description:
-      'My go-to mental reset between coding sprints. Click to launch the full interactive Chess board right here — play against my built-in AI bot or pass-and-play with legal move validation, castling, en passant, and move history.',
-    accent: '#e63946',
+      'Challenge my built-in tactical AI bot or solve signature endgame combinations with legal move highlighting and tactile audio feedback.',
+    accent: '#00E5FF',
     playHref: '/games/chess',
-    ctaLabel: 'Play Chess Now →',
+    ctaLabel: 'Launch Full Chess Arena →',
   },
   {
     id: 'lichess',
     title: 'Blitz Chess (Lichess)',
-    genre: '3+2 / 5+0 Competitive',
+    genre: '3+2 / 5+0 COMPETITIVE',
     emoji: '⚡',
     status: 'Daily Warmup',
     description:
       'Fast tactical blitz games and puzzle streaks before diving into system design or debugging.',
-    accent: '#0ea5e9',
+    accent: '#3B82F6',
     playHref: 'https://lichess.org',
     external: true,
     ctaLabel: 'Open Lichess ↗',
   },
   {
-    id: 'valorant',
-    title: 'Tactical FPS / Co-op',
-    genre: 'Team Strategy · Reflex',
-    emoji: '🎯',
-    status: 'Weekend Squad',
-    description:
-      'High-focus squad sessions with friends after shipping milestones — great for communication and quick reflexes.',
-    accent: '#b5179e',
-    playHref: '/games/chess',
-    ctaLabel: 'Warmup in Chess →',
-  },
-  {
     id: 'coding-puzzles',
     title: 'DSA & Logic Speedruns',
-    genre: 'Algorithms · Problem Solving',
+    genre: 'C++ STL • #100DAYSOFCODE',
     emoji: '🧩',
     status: 'LeetCode Grind',
     description:
       'Treating algorithmic puzzles like mini strategy games — trees, graphs, and dynamic programming.',
-    accent: '#10b981',
+    accent: '#10B981',
     playHref: 'https://leetcode.com/u/surinderdigital',
     external: true,
     ctaLabel: 'View LeetCode ↗',
@@ -729,64 +734,42 @@ export const hobbiesList: HobbyItem[] = [
     emoji: '💻',
     subtitle: 'Python · Next.js · FastAPI · Autonomous Agents',
     description:
-      'Experimenting with multi-agent systems, automation pipelines, 3D web experiences, and turning wild ideas into live deployed apps.',
+      'Architecting multi-agent systems, OCR grounding pipelines, and interactive full-stack platforms.',
     tags: ['Next.js', 'FastAPI', 'LangGraph', 'Three.js'],
-    href: '/#projects',
-    hrefLabel: 'See Live Projects →',
+    href: '/#work',
+    hrefLabel: 'Explore Shipped Work →',
   },
   {
     id: 'chess-hobby',
-    title: 'Chess & Tactical Thinking',
+    title: 'Chess & Tactical Pattern Recognition',
     emoji: '♟️',
-    subtitle: 'Openings, Endgames & Pattern Recognition',
+    subtitle: 'Mini-Bot Matches & Endgame Puzzles',
     description:
-      'Playing rapid & blitz chess to train calm calculation and spot patterns fast — both on the 64 squares and in code.',
+      'Playing blitz chess to sharpen calm calculation under time pressure.',
     tags: ['Strategy', 'Blitz', 'Tactics'],
     href: '/games/chess',
-    hrefLabel: 'Play Chess Here →',
+    hrefLabel: 'Play Chess Live →',
   },
   {
     id: 'music-hobby',
     title: 'Taylor, Ariana & Selena on Loop',
     emoji: '🎧',
-    subtitle: 'Live Song Search, Audio Player & Custom Playlists',
+    subtitle: 'Coding Frequency Vault & Playlist Builder',
     description:
-      'Listening to Taylor Swift, Ariana Grande, and Selena Gomez on repeat while building — search any song and build your own coding playlist right here.',
+      'Listening to Taylor Swift, Ariana Grande, and Selena Gomez on repeat — search any song and build your own playlist.',
     tags: ['Taylor Swift', 'Ariana Grande', 'Selena Gomez'],
     href: '/music',
-    hrefLabel: 'Open Music Studio →',
+    hrefLabel: 'Open Music Vault →',
   },
   {
     id: 'reading-hobby',
-    title: 'Visual Book Walkthroughs',
+    title: 'Physical Library & Mental Models',
     emoji: '📚',
-    subtitle: 'Atomic Habits · 5 AM Club · Psychology of Money · Zero to One',
+    subtitle: 'Zero to One · Atomic Habits · Psychology of Money · Do Epic Shit',
     description:
-      'Visual mental models and stories from the 5 books that shaped my mindset, morning discipline, wealth thinking, and product vision.',
-    tags: ['Visual Stories', 'Mental Models', 'Habits'],
+      'Applying systems thinking, 1% compounding, and 5 AM discipline to software and life.',
+    tags: ['Visual Books', 'Habits', 'Startups'],
     href: '/books',
-    hrefLabel: 'Explore Books Visually →',
-  },
-  {
-    id: 'writing-hobby',
-    title: 'Writing Engineering Blogs',
-    emoji: '✍️',
-    subtitle: 'Documenting Real Builds & Lessons',
-    description:
-      'Breaking down real architectures I built — from deduplication pipelines to multi-agent orchestration.',
-    tags: ['AI Systems', 'Case Studies', 'Notes'],
-    href: '/blogs',
-    hrefLabel: 'Read Blogs →',
-  },
-  {
-    id: 'photography-hobby',
-    title: 'Hackathons, Trips & Life Stories',
-    emoji: '📸',
-    subtitle: 'Every Photo Speaks Its Story in Full HD',
-    description:
-      'INNO-TECH 2025 hackathon memories, Himalayan snow summits, and behind-the-scenes builder moments — each told with context in Full HD.',
-    tags: ['Hackathons', 'Trips', 'HD Stories'],
-    href: '/gallery',
-    hrefLabel: 'Open Story Gallery →',
+    hrefLabel: 'Open Visual Bookshelf →',
   },
 ]

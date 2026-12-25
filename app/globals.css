@@ -1,12 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-display: 'Playfair Display', serif;
-  --font-body: 'DM Sans', sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 }
 
@@ -18,36 +16,97 @@
 
 html {
   scroll-behavior: smooth;
+  background: #06090f;
 }
 
 body {
-  background: #080808;
-  color: #f0f0f0;
+  background: #06090f;
+  color: #e2e8f0;
   font-family: var(--font-body);
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
-  width: 4px;
+  width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #080808;
+  background: #06090f;
 }
 ::-webkit-scrollbar-thumb {
-  background: #e63946;
-  border-radius: 2px;
+  background: rgba(0, 229, 255, 0.35);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00e5ff;
 }
 
-/* Noise texture overlay */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.4;
+/* Subtle obsidian grid + ambient vignette */
+.obsidian-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.glass-panel {
+  background: rgba(14, 22, 36, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+}
+
+.glass-panel-hover {
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(0, 229, 255, 0.45);
+  box-shadow: 0 12px 40px -12px rgba(0, 229, 255, 0.18);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 28px rgba(0, 229, 255, 0.25);
+}
+
+.glow-blue {
+  box-shadow: 0 0 28px rgba(59, 130, 246, 0.25);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #00e5ff 0%, #3b82f6 55%, #10b981 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #00e5ff;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  transition: all 0.2s;
+  background: rgba(14, 22, 36, 0.65);
+  color: #e2e8f0;
+}
+
+.pill:hover {
+  border-color: #00e5ff;
+  color: #00e5ff;
 }
 
 /* Marquee */
@@ -59,135 +118,45 @@ body::before {
 
 .marquee-track {
   display: flex;
-  animation: marquee 25s linear infinite;
-  white-space: nowrap;
-}
-
-.marquee-track-reverse {
-  display: flex;
-  animation: marquee-reverse 25s linear infinite;
+  animation: marquee 28s linear infinite;
   white-space: nowrap;
 }
 
 @keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
-@keyframes marquee-reverse {
-  0% { transform: translateX(-50%); }
-  100% { transform: translateX(0); }
-}
-
-/* Rotating wheel (like parthh.in) */
-.rotating-wheel {
-  animation: spin 10s linear infinite;
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-/* Glow effects */
-.glow-red {
-  box-shadow: 0 0 30px rgba(230, 57, 70, 0.4);
-}
-
-.glow-purple {
-  box-shadow: 0 0 30px rgba(181, 23, 158, 0.4);
-}
-
-/* Gradient text */
-.gradient-text {
-  background: linear-gradient(135deg, #e63946, #b5179e);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* Card hover */
-.service-card {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.service-card:hover {
-  transform: translateY(-6px);
-  border-color: rgba(230, 57, 70, 0.5);
-}
-
-/* Pill tags */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 16px;
-  border: 1px solid #1e1e1e;
-  border-radius: 999px;
-  font-size: 0.875rem;
-  transition: all 0.2s;
-  background: #111111;
-}
-
-.pill:hover {
-  border-color: #e63946;
-  color: #e63946;
-}
-
-/* Stats counter */
-.stat-number {
-  font-family: var(--font-display);
-  font-size: clamp(3rem, 8vw, 6rem);
-  font-weight: 900;
-  line-height: 1;
-}
-
-/* Section labels */
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #555;
-}
-
-/* Timeline dot */
-.timeline-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: #e63946;
-  box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.2);
-}
-
-/* Image 3D tilt cards (like parthh.in photo stack) */
-.photo-stack {
-  position: relative;
-  width: 260px;
-  height: 320px;
-}
-.photo-stack > div {
-  position: absolute;
-  border-radius: 16px;
-  overflow: hidden;
-}
-
-/* Order modal */
+/* Modal overlay */
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.85);
-  backdrop-filter: blur(8px);
+  background: rgba(6, 9, 15, 0.85);
+  backdrop-filter: blur(12px);
   z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Chatbot */
 .chatbot-widget {
   position: fixed;
   bottom: 24px;
   right: 24px;
   z-index: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .animate-pulse,
+  .animate-spin {
+    animation: none !important;
+  }
 }

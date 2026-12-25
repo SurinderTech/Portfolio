@@ -120,8 +120,8 @@ export default function Chatbot() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.85, y: 20 }}
             transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute bottom-20 right-0 w-[340px] bg-surface border border-border rounded-2xl shadow-2xl overflow-hidden"
-            style={{ boxShadow: '0 24px 64px rgba(0,0,0,0.7), 0 0 0 1px rgba(230,57,70,0.1)' }}
+            className="absolute bottom-20 right-0 w-[340px] glass-panel rounded-2xl shadow-2xl overflow-hidden"
+            style={{ boxShadow: '0 24px 64px rgba(0,0,0,0.75), 0 0 0 1px rgba(0,229,255,0.2)' }}
           >
             {/* ── Header ── */}
             <div className="px-5 py-4 border-b border-border bg-bg flex items-center justify-between">
@@ -158,7 +158,7 @@ export default function Chatbot() {
                 >
                   <div
                     className={`max-w-[85%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed ${m.role === 'user'
-                      ? 'bg-accent text-white rounded-br-sm'
+                      ? 'bg-[#00E5FF] text-[#06090F] font-medium rounded-br-sm'
                       : 'bg-bg border border-border text-text rounded-bl-sm'
                       }`}
                   >
@@ -218,7 +218,7 @@ export default function Chatbot() {
                   whileHover={{ scale: 1.08 }}
                   whileTap={{ scale: 0.92 }}
                   disabled={!input.trim() || loading}
-                  className="w-10 h-10 bg-accent text-white rounded-xl flex items-center justify-center text-sm disabled:opacity-40 transition-all"
+                  className="w-10 h-10 bg-[#00E5FF] text-[#06090F] font-bold rounded-xl flex items-center justify-center text-sm disabled:opacity-40 transition-all"
                 >
                   →
                 </motion.button>
@@ -233,8 +233,8 @@ export default function Chatbot() {
         onClick={() => setOpen(o => !o)}
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
-        className="w-14 h-14 rounded-full bg-accent text-white flex items-center justify-center shadow-xl glow-red relative"
-        style={{ boxShadow: '0 8px 32px rgba(230,57,70,0.5)' }}
+        className="w-14 h-14 rounded-full bg-[#00E5FF] text-[#06090F] flex items-center justify-center shadow-xl glow-cyan relative"
+        style={{ boxShadow: '0 8px 32px rgba(0,229,255,0.42)' }}
       >
         <AnimatePresence mode="wait">
           {open ? (
