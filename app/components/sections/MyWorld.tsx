@@ -132,10 +132,10 @@ export default function MyWorld() {
                 Favourite Singers on Loop
               </h3>
               <p className="text-muted leading-relaxed mb-5 text-sm sm:text-base">
-                Late-night shipping runs on rhythm. From Arijit Singh lo-fi mixes to Karan Aujla &amp; AP Dhillon, explore the exact playlists and focus loop I play while coding complex AI workflows.
+                Late-night shipping runs on rhythm. Taylor Swift, Ariana Grande, and Selena Gomez stay on repeat — open my Music Studio to listen live, search any song, and build your own playlist.
               </p>
               <div className="flex flex-wrap gap-2 mb-6">
-                {['Arijit Singh Lo-Fi', 'Karan Aujla', 'AP Dhillon', 'Ambient Focus Synth'].map(t => (
+                {['Taylor Swift', 'Ariana Grande', 'Selena Gomez', 'Live Song Search'].map(t => (
                   <span key={t} className="pill text-xs">{t}</span>
                 ))}
               </div>
@@ -143,7 +143,7 @@ export default function MyWorld() {
                 href="/music"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-surface border border-border text-sm font-semibold hover:border-accent hover:text-accent transition-all"
               >
-                🎧 Open Music &amp; Focus Loop →
+                🎧 Open Music &amp; Playlist Studio →
               </Link>
             </div>
 
@@ -158,12 +158,23 @@ export default function MyWorld() {
                     NOW LOOPING · CODE MODE
                   </span>
                   <span className="text-xs font-mono text-muted group-hover:text-text transition-colors">
-                    Open Player →
+                    Search &amp; Listen →
                   </span>
                 </div>
-                <p className="font-display text-2xl font-bold mb-1">Arijit Singh &amp; Karan Aujla</p>
-                <p className="text-xs text-muted mb-5">Midnight Lo-Fi · 78–96 BPM · 11 PM – 3 AM Sessions</p>
-                <div className="h-16 rounded-xl bg-bg/90 border border-border/70 px-4 flex items-end justify-between gap-1.5 pb-3">
+                <p className="font-display text-2xl font-bold mb-1">Taylor Swift · Ariana Grande · Selena Gomez</p>
+                <p className="text-xs text-muted mb-4">Live player, real song search &amp; custom playlist maker</p>
+                <div className="grid grid-cols-3 gap-2 mb-4">
+                  {[
+                    { src: '/singers/taylor-2.jpg', name: 'Taylor' },
+                    { src: '/singers/ariana-1.jpg', name: 'Ariana' },
+                    { src: '/singers/selena-2.jpg', name: 'Selena' },
+                  ].map(s => (
+                    <div key={s.name} className="relative h-20 rounded-xl overflow-hidden border border-border/70">
+                      <img src={s.src} alt={s.name} className="w-full h-full object-cover object-top" />
+                    </div>
+                  ))}
+                </div>
+                <div className="h-10 rounded-xl bg-bg/90 border border-border/70 px-4 flex items-end justify-between gap-1.5 pb-2">
                   {[35, 70, 50, 90, 60, 85, 45, 95, 65, 80, 40, 75, 55, 88].map((pct, idx) => (
                     <span
                       key={idx}
@@ -188,40 +199,37 @@ export default function MyWorld() {
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border bg-surface text-xs font-mono text-blue-400 mb-4">
                 <span>STEP 03</span>
                 <span className="text-muted">·</span>
-                <span>MENTAL MODELS &amp; BOOKS</span>
+                <span>VISUAL BOOKSHELF</span>
               </div>
               <h3 className="font-display text-3xl sm:text-4xl font-bold mb-3">
                 Books Shaping My Craft
               </h3>
               <p className="text-muted leading-relaxed mb-5 text-sm sm:text-base">
-                Great software comes from strong mental models. Browse my curated bookshelf across distributed systems, AI engineering, execution habits, and startup thinking — complete with quotes and real takeaways.
+                Walk visually through Atomic Habits, The 5 AM Club, The Subtle Art of Not Giving a F*ck, The Psychology of Money, and Zero to One — with interactive diagrams, quotes, and stories.
               </p>
               <Link
                 href="/books"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-surface border border-border text-sm font-semibold hover:border-accent hover:text-accent transition-all"
               >
-                📚 Explore Bookshelf →
+                📚 Explore Books Visually →
               </Link>
             </div>
 
             <div className="lg:pl-8">
               <Link
                 href="/books"
-                className="group block rounded-2xl border border-border bg-surface p-6 hover:border-blue-400/50 transition-all shadow-2xl space-y-3"
+                className="group block rounded-2xl border border-border bg-surface p-6 hover:border-blue-400/50 transition-all shadow-2xl space-y-2.5"
               >
                 {[
-                  { title: 'Designing Data-Intensive Applications', author: 'Martin Kleppmann', pct: 68, tag: 'Reading' },
-                  { title: 'Atomic Habits', author: 'James Clear', pct: 100, tag: 'Completed' },
-                  { title: 'Zero to One', author: 'Peter Thiel', pct: 100, tag: 'Completed' },
+                  { title: 'Atomic Habits', author: '1.01³⁶⁵ = 37.78× Compounding', color: '#f59e0b' },
+                  { title: 'The 5 AM Club', author: '20 / 20 / 20 Victory Hour', color: '#ec4899' },
+                  { title: 'The Subtle Art of Not Giving a F*ck', author: 'Signal Over Noise', color: '#f97316' },
+                  { title: 'The Psychology of Money', author: 'Time × Compounding', color: '#10b981' },
+                  { title: 'Zero to One', author: '0 → 1 Vertical Innovation', color: '#0ea5e9' },
                 ].map(b => (
-                  <div key={b.title} className="p-3 rounded-xl bg-bg border border-border/60">
-                    <div className="flex items-center justify-between text-xs mb-1">
-                      <span className="font-semibold text-text truncate">{b.title}</span>
-                      <span className="font-mono text-muted shrink-0 ml-2">{b.tag}</span>
-                    </div>
-                    <div className="h-1.5 rounded-full bg-surface overflow-hidden">
-                      <div className="h-full bg-gradient-to-r from-accent to-accent2 rounded-full" style={{ width: `${b.pct}%` }} />
-                    </div>
+                  <div key={b.title} className="px-3.5 py-2.5 rounded-xl bg-bg border border-border/60 flex items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-text truncate">{b.title}</span>
+                    <span className="text-[11px] font-mono shrink-0" style={{ color: b.color }}>{b.author}</span>
                   </div>
                 ))}
               </Link>
@@ -324,9 +332,9 @@ export default function MyWorld() {
   "builder": "Surinder Kumar",
   "mode": "AI Agents + Full-Stack",
   "games": ["Chess", "Blitz 3+2"],
-  "musicLoop": "Arijit Singh & Karan Aujla",
-  "reading": "DDIA · Atomic Habits",
-  "gallery": "/gallery (HD + 3D View)"
+  "musicLoop": "Taylor Swift · Ariana · Selena",
+  "reading": "Atomic Habits · 5AM Club · Zero to One",
+  "gallery": "/gallery (Hackathons & Trips)"
 }`}
                 </pre>
               </Link>

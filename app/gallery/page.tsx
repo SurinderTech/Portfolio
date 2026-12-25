@@ -10,10 +10,10 @@ const ChromeFrameStand = dynamic(
   { ssr: false }
 )
 
-const categories = ['All', 'Portraits', 'Moments', 'Studio'] as const
+const categories = ['All', 'Hackathons & Tech', 'Trips & Outdoors', 'Builder Life'] as const
 
-export default function FullHdGalleryPage() {
-  const [viewMode, setViewMode] = useState<'hd' | '3d'>('hd')
+export default function StoryGalleryPage() {
+  const [viewMode, setViewMode] = useState<'stories' | '3d'>('stories')
   const [category, setCategory] = useState<(typeof categories)[number]>('All')
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [zoomed, setZoomed] = useState(false)
@@ -22,6 +22,8 @@ export default function FullHdGalleryPage() {
     category === 'All'
       ? galleryPhotos
       : galleryPhotos.filter(p => p.category === category)
+
+  const featuredStories = galleryPhotos.filter(p => p.featured)
 
   useEffect(() => {
     if (activeIndex === null) return
@@ -47,15 +49,71 @@ export default function FullHdGalleryPage() {
 
   return (
     <WorldPageShell
-      label="MY WORLD · PERSONAL ARCHIVE"
-      title="Photo"
-      highlight="Gallery HD"
-      description="Native full-resolution photos without downscaling or heavy crops. Switch between the Full HD Masonry Grid (with zoomable lightbox) and the interactive 3D Chrome Frame Showcase."
+      label="MY WORLD · VISUAL STORIES"
+      title="Stories Behind"
+      highlight="The Frames"
+      description="Every photo here marks a real chapter — from pitching at INNO-TECH 2025 hackathons to climbing Himalayan snow peaks and late-night builder rituals. Click any chapter to inspect in Full HD."
     >
+      {/* Featured Story Spotlights */}
+      {viewMode === 'stories' && category === 'All' && (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+          {featuredStories.map((story, idx) => {
+            const globalIdx = filtered.findIndex(p => p.id === story.id)
+            return (
+              <motion.div
+                key={story.id}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: idx * 0.1 }}
+                onClick={() => {
+                  setActiveIndex(globalIdx >= 0 ? globalIdx : 0)
+                  setZoomed(false)
+                }}
+                className="group cursor-pointer rounded-3xl overflow-hidden border border-border bg-surface hover:border-accent/60 transition-all grid grid-cols-1 sm:grid-cols-12"
+              >
+                <div className="sm:col-span-5 relative min-h-[240px] overflow-hidden bg-bg">
+                  <img
+                    src={story.src}
+                    alt={story.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur text-[10px] font-mono text-accent">
+                    FEATURED CHAPTER
+                  </span>
+                </div>
+                <div className="sm:col-span-7 p-6 flex flex-col justify-between">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-mono text-muted mb-2">
+                      <span className="text-accent">{story.category}</span>
+                      <span>·</span>
+                      <span>{story.date}</span>
+                    </div>
+                    <h2 className="font-display text-2xl font-bold mb-1">
+                      {story.title}
+                    </h2>
+                    <p className="text-xs font-mono text-muted mb-3">
+                      📍 {story.location} — {story.subtitle}
+                    </p>
+                    <p className="text-sm text-muted leading-relaxed">
+                      {story.story}
+                    </p>
+                  </div>
+                  <div className="pt-4 mt-4 border-t border-border/60 flex items-center justify-between text-xs font-mono">
+                    <span className="text-text group-hover:text-accent transition-colors">
+                      Open Full HD Story ⤢
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            )
+          })}
+        </div>
+      )}
+
       {/* Controls bar */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
         <div className="flex flex-wrap gap-2">
-          {viewMode === 'hd' &&
+          {viewMode === 'stories' &&
             categories.map(cat => (
               <button
                 key={cat}
@@ -78,14 +136,14 @@ export default function FullHdGalleryPage() {
         <div className="flex items-center gap-2 bg-surface border border-border rounded-full p-1">
           <button
             type="button"
-            onClick={() => setViewMode('hd')}
+            onClick={() => setViewMode('stories')}
             className={`px-4 py-1.5 rounded-full text-xs font-mono transition-all ${
-              viewMode === 'hd'
+              viewMode === 'stories'
                 ? 'bg-accent text-white'
                 : 'text-muted hover:text-text'
             }`}
           >
-            Full HD Grid ({filtered.length})
+            Story Chapters ({filtered.length})
           </button>
           <button
             type="button"
@@ -106,42 +164,57 @@ export default function FullHdGalleryPage() {
           <ChromeFrameStand />
         </div>
       ) : (
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map((photo, idx) => (
-            <motion.div
+            <motion.article
               key={photo.id}
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, delay: idx * 0.04 }}
-              className="break-inside-avoid group relative rounded-2xl overflow-hidden border border-border bg-surface cursor-zoom-in"
               onClick={() => {
                 setActiveIndex(idx)
                 setZoomed(false)
               }}
+              className="group cursor-pointer rounded-2xl overflow-hidden border border-border bg-surface hover:border-accent/50 transition-all flex flex-col"
             >
-              <img
-                src={photo.src}
-                alt={photo.title}
-                loading="eager"
-                decoding="async"
-                className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
-              />
-              <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/85 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between gap-3">
-                <div>
-                  <p className="text-xs font-mono text-accent">{photo.category}</p>
-                  <p className="font-semibold text-sm text-white">{photo.title}</p>
-                  <p className="text-xs text-white/75">{photo.caption}</p>
-                </div>
-                <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur text-[11px] font-mono text-white shrink-0">
+              <div className="relative aspect-[4/3] overflow-hidden bg-bg">
+                <img
+                  src={photo.src}
+                  alt={photo.title}
+                  loading="eager"
+                  decoding="async"
+                  className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                />
+                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur text-[10px] font-mono text-white">
+                  {photo.category}
+                </span>
+                <span className="absolute bottom-3 right-3 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur text-[10px] font-mono text-accent opacity-0 group-hover:opacity-100 transition-opacity">
                   HD View ⤢
                 </span>
               </div>
-            </motion.div>
+
+              <div className="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                  <p className="text-[11px] font-mono text-muted mb-1">
+                    {photo.date} · 📍 {photo.location}
+                  </p>
+                  <h3 className="font-display text-xl font-bold mb-1">
+                    {photo.title}
+                  </h3>
+                  <p className="text-xs font-mono text-accent mb-2.5">
+                    {photo.subtitle}
+                  </p>
+                  <p className="text-sm text-muted leading-relaxed">
+                    {photo.story}
+                  </p>
+                </div>
+              </div>
+            </motion.article>
           ))}
         </div>
       )}
 
-      {/* Full-Screen Native-Resolution HD Lightbox */}
+      {/* Full-Screen Native-Resolution HD Lightbox with Full Story */}
       <AnimatePresence>
         {activePhoto && (
           <motion.div
@@ -161,7 +234,7 @@ export default function FullHdGalleryPage() {
             >
               <div>
                 <p className="text-xs font-mono text-accent">
-                  {activePhoto.category} · {(activeIndex ?? 0) + 1} / {filtered.length}
+                  {activePhoto.category} · {activePhoto.date} · 📍 {activePhoto.location}
                 </p>
                 <h3 className="font-display text-lg sm:text-xl font-bold text-white">
                   {activePhoto.title}
@@ -198,21 +271,35 @@ export default function FullHdGalleryPage() {
               </div>
             </div>
 
-            {/* Center Full HD Image */}
+            {/* Center Full HD Image + Story Panel */}
             <div
-              className="flex-1 flex items-center justify-center overflow-auto my-4"
+              className="flex-1 flex flex-col lg:flex-row items-center justify-center gap-6 overflow-auto my-4 max-w-6xl w-full mx-auto"
               onClick={e => e.stopPropagation()}
             >
-              <img
-                src={activePhoto.src}
-                alt={activePhoto.title}
-                onClick={() => setZoomed(z => !z)}
-                className={`rounded-xl shadow-2xl transition-transform duration-300 ${
-                  zoomed
-                    ? 'scale-150 cursor-zoom-out max-h-none max-w-none'
-                    : 'max-h-[78vh] max-w-[92vw] object-contain cursor-zoom-in'
-                }`}
-              />
+              <div className="flex-1 flex items-center justify-center overflow-auto">
+                <img
+                  src={activePhoto.src}
+                  alt={activePhoto.title}
+                  onClick={() => setZoomed(z => !z)}
+                  className={`rounded-xl shadow-2xl transition-transform duration-300 ${
+                    zoomed
+                      ? 'scale-150 cursor-zoom-out max-h-none max-w-none'
+                      : 'max-h-[70vh] max-w-full object-contain cursor-zoom-in'
+                  }`}
+                />
+              </div>
+
+              <div className="lg:w-80 shrink-0 p-5 rounded-2xl bg-surface/90 border border-border space-y-2">
+                <p className="text-[11px] font-mono text-accent uppercase tracking-widest">
+                  The Story
+                </p>
+                <p className="font-display text-lg font-bold text-white">
+                  {activePhoto.subtitle}
+                </p>
+                <p className="text-sm text-muted leading-relaxed">
+                  {activePhoto.story}
+                </p>
+              </div>
             </div>
 
             {/* Bottom Prev / Next */}
@@ -233,7 +320,7 @@ export default function FullHdGalleryPage() {
                 ← Prev
               </button>
               <p className="hidden sm:block text-xs text-muted">
-                {activePhoto.caption} · Use ← / → keys or Esc
+                {(activeIndex ?? 0) + 1} / {filtered.length} · Use ← / → keys or Esc
               </p>
               <button
                 type="button"
